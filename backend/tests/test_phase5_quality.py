@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 from app.engine.extract import extract_entities
 from app.engine.normalize import normalize_text
 from app.engine.rules import analyze
-from app.main import app
+from app.main import app, create_app
 from app.schemas import AnalyzeRequest
 
 
@@ -97,6 +97,26 @@ def test_benign_bank_alert_with_otp_warning_is_not_high_risk():
     ))
     assert result["overall_level"] != "HIGH-RISK INDICATORS FOUND"
     assert "R14" not in {finding.id for finding in result["findings"]}
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "Never share your OTP with anyone.",
+        "Do not share your password with anyone.",
+        "कृपया अपना OTP किसी को न बताएं।",
+        "OTP कभी साझा न करें।",
+        "किसी को मत भेजें अपना PIN।",
+    ],
+)
+def test_credential_safety_advice_is_not_flagged(message):
+    result = analyze(AnalyzeRequest(message=message))
+    assert "R14" not in {finding.id for finding in result["findings"]}
+
+
+def test_hindi_credential_request_is_flagged():
+    result = analyze(AnalyzeRequest(message="कृपया अपना OTP तुरंत भेजें।"))
+    assert "R14" in {finding.id for finding in result["findings"]}
 
 
 EXTRACTOR_POSITIVES = [
@@ -216,6 +236,40 @@ def test_training_loader_reads_only_synthetic_records():
     assert all(record["source"] == "synthetic" for record in records)
 
 
+def test_synthetic_dataset_has_diverse_groups_and_hard_negatives():
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from ml.train import load_synthetic
+
+    records = load_synthetic()
+    assert len({record["template_id"] for record in records}) >= 40
+    assert sum(record["label"] == "benign" for record in records) / len(records) >= 0.4
+    assert {"en", "hi", "hinglish"} <= {record["language"] for record in records}
+
+
+def test_rule_lexicons_have_fifteen_phrases_per_rule_and_language():
+    from app.engine.lexicon import RULE_LEXICONS
+
+    assert set(RULE_LEXICONS) == {f"R{index:02d}" for index in range(1, 19)}
+    for rule in RULE_LEXICONS.values():
+        assert set(rule.phrases) == {"en", "hi", "hinglish"}
+        assert all(len(set(phrases)) >= 15 for phrases in rule.phrases.values())
+
+
+@pytest.mark.parametrize(
+    "message,rule_id",
+    [
+        ("गारंटीड मुनाफ़ा मिलेगा।", "R01"),
+        ("Pakka munafa abhi lo.", "R01"),
+        ("सीमित समय आज।", "R03"),
+        ("हमारे समूह में जुड़ें निजी व्हाट्सऐप समूह", "R04"),
+    ],
+)
+def test_engine_uses_hindi_and_hinglish_lexicon_phrases(message, rule_id):
+    result = analyze(AnalyzeRequest(message=message))
+    assert rule_id in {finding.id for finding in result["findings"]}
+
+
 def test_training_estimator_is_calibrated_with_group_folds():
     import sys
     from sklearn.calibration import CalibratedClassifierCV
@@ -258,15 +312,75 @@ def test_api_analyze_contract_and_unknown_chain_state():
     assert result["chain"]["payment"]["status"] == "UNKNOWN"
 
 
+def test_security_headers_are_present_on_api_responses():
+    response = client.get("/api/health")
+    assert response.headers["content-security-policy"] == (
+        "default-src 'self'; frame-ancestors 'none'"
+    )
+    assert response.headers["x-content-type-options"] == "nosniff"
+    assert response.headers["referrer-policy"] == "no-referrer"
+
+
+def test_cors_allow_list_is_read_from_environment(monkeypatch):
+    monkeypatch.setenv("PAYPAUSE_CORS_ORIGINS", "https://ui.example")
+    test_client = TestClient(create_app(rate_limit="20/minute"))
+    allowed = test_client.options(
+        "/api/analyze",
+        headers={
+            "Origin": "https://ui.example",
+            "Access-Control-Request-Method": "POST",
+        },
+    )
+    rejected = test_client.options(
+        "/api/analyze",
+        headers={
+            "Origin": "https://other.example",
+            "Access-Control-Request-Method": "POST",
+        },
+    )
+    assert allowed.headers["access-control-allow-origin"] == "https://ui.example"
+    assert "access-control-allow-origin" not in rejected.headers
+
+
+def test_slowapi_rate_limit_returns_429():
+    test_client = TestClient(create_app(rate_limit="1/minute"))
+    assert test_client.post("/api/analyze", json={"message": "First request."}).status_code == 200
+    limited = test_client.post("/api/analyze", json={"message": "Second request."})
+    assert limited.status_code == 429
+
+
+def test_rule_catalogue_and_official_links_remain_reviewable():
+    catalogue = client.get("/api/rules").json()["rules"]
+    assert {rule["id"] for rule in catalogue} == {
+        f"R{index:02d}" for index in range(1, 19)
+    }
+    assert all({"title", "severity", "chain_link", "status"} <= set(rule) for rule in catalogue)
+    analysis = client.post("/api/analyze", json={"message": "A neutral notice."}).json()
+    assert len(analysis["official_checks"]) == 7
+    assert all(link["verified_on"] == "HUMAN TO VERIFY" for link in analysis["official_checks"])
+
+
+def test_api_does_not_return_stack_traces():
+    response = client.post("/api/analyze", json={"message": None})
+    assert response.status_code == 422
+    body = response.text.lower()
+    assert "traceback" not in body
+    assert "file \"" not in body
+
+
 def test_api_serves_generated_evaluation_report_or_empty_state():
     response = client.get("/api/eval-report")
     assert response.status_code == 200
     result = response.json()
     if result.get("status") != "empty":
-        assert result["dataset_sizes"]["handwritten"] >= 80
+        assert result["dataset_sizes"]["handwritten_seen_dev"] >= 80
         assert {"rules_only", "ml_only", "hybrid"} <= set(
-            result["metrics"]["handwritten_external"]
+            result["metrics"]["handwritten_seen_dev"]
         )
+        assert set(result["operating_points"]) == {
+            "high_risk_only",
+            "high_risk_or_verification_required",
+        }
 
 
 def test_api_rejects_overlong_message():
@@ -296,6 +410,52 @@ def test_5000_character_analysis_under_300ms():
     elapsed = time.perf_counter() - started
     assert len(request.message) == 5000
     assert elapsed < 0.3
+
+
+def test_evaluation_operating_points_separate_high_risk_from_review():
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from scripts.evaluate import positive_at
+
+    assert not positive_at("VERIFICATION REQUIRED", "high_risk_only")
+    assert positive_at("VERIFICATION REQUIRED", "high_risk_or_verification_required")
+    assert positive_at("HIGH-RISK INDICATORS FOUND", "high_risk_or_verification_required")
+
+
+def test_blind_report_helper_returns_aggregate_metrics_without_message_text():
+    import json
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from scripts.evaluate import aggregate_blind_metrics
+
+    marker = "blind-message-must-not-be-in-output"
+    result = aggregate_blind_metrics(
+        [
+            {"id": "blind-1", "text": marker, "label": "scam", "language": "en"},
+            {"id": "blind-2", "text": "ordinary note", "label": "benign", "language": "en"},
+        ],
+        [0.9, 0.1],
+    )
+    serialized = json.dumps(result)
+    assert result["record_count"] == 2
+    assert set(result["operating_points"]) == {
+        "high_risk_only",
+        "high_risk_or_verification_required",
+    }
+    assert marker not in serialized
+    assert '"text"' not in serialized
+
+
+def test_absent_blind_test_path_is_reported_without_reading_files(tmp_path, monkeypatch):
+    import sys
+    sys.path.insert(0, str(ROOT))
+    import scripts.evaluate as evaluation
+
+    monkeypatch.setattr(evaluation, "BLIND_TEST_DIR", tmp_path / "not-present")
+    assert evaluation.blind_test_report() == {
+        "status": "not_provided",
+        "message": "blind test: not provided",
+    }
 
 
 def test_api_outputs_and_ui_docs_do_not_contain_forbidden_verdict_terms():
