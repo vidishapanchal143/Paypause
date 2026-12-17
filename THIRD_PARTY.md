@@ -1,10 +1,20 @@
 # Third-party dependencies
 
-Direct dependencies are pinned in `backend/requirements.txt` and `frontend/package.json`.
+Direct Python dependencies are pinned in `backend/requirements.txt`; direct frontend dependencies are pinned in `frontend/package.json` and `frontend/package-lock.json`. CI runs `pip-audit` against the Python requirements and full `npm audit`, including development dependencies. Keep both reports with release validation and update the lockfile when a finding has a compatible fix.
 
-The application runtime dependencies are intended to use MIT, Apache-2.0, BSD, or ISC licenses. CI runs a production dependency audit; a complete transitive license inventory still requires review.
+The application runtime dependency licenses are intended to use MIT, Apache-2.0, BSD, or ISC. A generated inventory of all transitive licenses has not yet been reviewed; do not claim license compliance until that review is finished.
 
-## License exception requiring human disposition
+## License exception requiring disposition
 
-- `axe-core` 4.10.3 is MPL-2.0 and is a development-only dependency used by the requested accessibility tests. This license is outside the build specification's allow-list. It is not imported by the production application bundle, but the project must obtain approval for this test-tool exception or replace it with an allowed tool before claiming full license compliance.
-- `@lhci/cli` is Apache-2.0 and `@playwright/test` is Apache-2.0.
+- `axe-core` 4.10.3 is MPL-2.0 and is a development-only dependency used by the requested accessibility tests. MPL-2.0 is outside the stated license allow-list. It is not imported by the production application bundle, but the project must obtain approval for this test-tool exception or replace it with an allowed tool before claiming full license compliance.
+- `@lhci/cli` is Apache-2.0 and `@playwright/test` is Apache-2.0. Their presence does not replace the required transitive license review.
+
+## Design sources
+
+- Tailwind CSS: MIT, https://github.com/tailwindlabs/tailwindcss
+- shadcn/ui: MIT, https://ui.shadcn.com/
+- Radix primitives: MIT, https://www.radix-ui.com/
+- Motion: MIT, https://motion.dev/
+- Recharts: MIT, https://recharts.org/
+- Lucide: ISC, https://lucide.dev/
+- Inter and Montserrat through @fontsource: SIL Open Font License
