@@ -1,0 +1,31 @@
+:root {
+  color-scheme: dark;
+  --canvas: #0B1020;
+  --surface: #121A30;
+  --elevated: #182241;
+  --border: #24304F;
+  --text: #E8ECF8;
+  --ink: #E8ECF8;
+  --muted: #9AA3C7;
+  --brand: #7C8CFF;
+  --warning: #F5B544;
+  --critical: #F0525B;
+  --unknown: #7C8AAE;
+  --mismatch: #A78BFA;
+}
+
+.app.light {
+  color-scheme: light;
+  --canvas: #F5F7FB;
+  --surface: #FFFFFF;
+  --elevated: #EEF2FA;
+  --border: #CDD5E5;
+  --text: #172033;
+  --ink: #172033;
+  --muted: #52617A;
+  --brand: #4257C9;
+  --warning: #8A5A00;
+  --critical: #B42335;
+  --unknown: #52617A;
+  --mismatch: #6142A6;
+}

@@ -6,3 +6,4 @@
 | WP2 Backend structure/security | Complete | Targeted security/privacy run: `7 passed, 165 deselected, 37 warnings in 9.24s`. |
 | WP3 Synthetic data and ML | Complete | Synthetic corpus verification: `{'records': 900, 'groups': 40, 'benign': 440, 'languages': {'en': 315, 'hi': 293, 'hinglish': 292}}`. |
 | WP4 Evaluation and error analysis | Complete | Final evaluator run printed both operating points. Seen-dev rules-only high-risk F1 `0.5965`; blind status `not_provided`. |
+| WP5 Frontend foundation | Complete | Frontend build: `✓ 2502 modules transformed`, `✓ built in 23.07s`; self-hosted fonts and Playwright axe dependency installed. |
