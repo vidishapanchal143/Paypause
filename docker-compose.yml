@@ -4,8 +4,16 @@ services:
       context: ./backend
     ports:
       - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
   frontend:
     build:
       context: ./frontend
     ports:
       - "5173:80"
+    depends_on:
+      backend:
+        condition: service_healthy

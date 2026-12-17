@@ -10,3 +10,4 @@
 | WP6 Frontend pages | Complete | Build: `✓ 2502 modules transformed`, `✓ built in 22.76s`; Vitest: `16 passed`; coverage: statements 57.26%, lines 61.49%. |
 | WP7 Frontend QA | Complete | Playwright: `6 passed (1.4m)` including visual/axe matrix. Lighthouse: performance 91, accessibility 100, best practices 100, SEO 100; TBT 371 ms. |
 | WP8 Quality gates | Complete | Backend: `179 passed`, 95% coverage; frontend: `16 passed`, 57.26% statements/61.49% lines; mutation `1 passed`; ruff/mypy/eslint/tsc clean; npm audit 0; `pip-audit --local` no known vulnerabilities. |
+| WP9 DevOps | Complete with Docker blocker | Make verify and verify.ps1 are present; compose healthchecks and CI gates are configured. Docker/clean-clone remain environment-blocked. |

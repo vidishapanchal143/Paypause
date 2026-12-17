@@ -25,6 +25,13 @@ def audit() -> None:
             failures.append(str(path.relative_to(ROOT)))
     if failures:
         raise SystemExit("Forbidden wording found in: " + ", ".join(failures))
+    links_path = ROOT / "backend" / "app" / "data" / "official_links.json"
+    if links_path.is_file():
+        import json
+        links = json.loads(links_path.read_text(encoding="utf-8"))
+        unverified = [link["title"] for link in links if link.get("verified_on") == "HUMAN TO VERIFY"]
+        if unverified:
+            print("HUMAN TO VERIFY: " + ", ".join(unverified))
 
 
 if __name__ == "__main__":

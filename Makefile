@@ -1,4 +1,4 @@
-.PHONY: dev test eval build
+.PHONY: dev test eval build verify
 
 dev:
 	docker compose up --build
@@ -15,3 +15,6 @@ eval:
 
 build:
 	docker compose build
+
+verify:
+	pwsh -NoProfile -File scripts/verify.ps1
