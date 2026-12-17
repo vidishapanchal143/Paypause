@@ -1,0 +1,234 @@
+R01:
+  severity: critical
+  chain_link: message
+  languages:
+    en:
+      prefixes: ["guaranteed", "assured", "risk-free", "fixed", "certain"]
+      suffixes: ["profit", "returns", "income"]
+    hi:
+      prefixes: ["पक्का", "गारंटीड", "निश्चित", "तय", "बिना जोखिम का"]
+      suffixes: ["मुनाफ़ा", "रिटर्न", "कमाई"]
+    hinglish:
+      prefixes: ["pakka", "guaranteed", "assured", "fixed", "risk-free"]
+      suffixes: ["munafa", "return", "income"]
+R02:
+  severity: critical
+  chain_link: message
+  languages:
+    en:
+      prefixes: ["earn", "get", "make", "receive", "turn your money into"]
+      suffixes: ["20% per week", "30% monthly", "double returns", "five times more", "daily gains"]
+    hi:
+      prefixes: ["कमाएँ", "पाएँ", "बनाएँ", "हर सप्ताह", "महीने में"]
+      suffixes: ["20% लाभ", "दोगुना पैसा", "पाँच गुना रिटर्न", "30% कमाई", "रोज़ का लाभ"]
+    hinglish:
+      prefixes: ["kamayein", "paayein", "make", "har week", "mahine mein"]
+      suffixes: ["20% profit", "double paisa", "5x return", "30% income", "daily gains"]
+R03:
+  severity: warning
+  chain_link: message
+  languages:
+    en:
+      prefixes: ["only", "limited to", "available for", "join within", "offer expires"]
+      suffixes: ["today", "right now", "few seats", "24 hours", "this week"]
+    hi:
+      prefixes: ["सिर्फ", "सीमित समय", "आज ही", "अभी जुड़ें", "मौका खत्म होगा"]
+      suffixes: ["आज", "अभी", "कुछ सीटें", "24 घंटे में", "इस सप्ताह"]
+    hinglish:
+      prefixes: ["sirf", "limited time", "aaj hi", "abhi join", "offer khatam"]
+      suffixes: ["aaj", "abhi", "few seats", "24 ghante mein", "is week"]
+R04:
+  severity: warning
+  chain_link: message
+  languages:
+    en:
+      prefixes: ["join our", "invited to", "enter the", "access the", "come to our"]
+      suffixes: ["private WhatsApp group", "closed Telegram group", "VIP channel", "premium group", "members-only channel"]
+    hi:
+      prefixes: ["हमारे समूह में जुड़ें", "आपको आमंत्रित किया", "इस चैनल में आएँ", "निजी समूह में जाएँ", "सदस्य बनें"]
+      suffixes: ["निजी व्हाट्सऐप समूह", "बंद टेलीग्राम समूह", "VIP चैनल", "प्रीमियम समूह", "विशेष चैनल"]
+    hinglish:
+      prefixes: ["hamare group mein join", "aapko invite kiya", "is channel mein aao", "private group mein jao", "member ban jao"]
+      suffixes: ["private WhatsApp group", "closed Telegram group", "VIP channel", "premium group", "members-only channel"]
+R05:
+  severity: warning
+  chain_link: identity
+  languages:
+    en:
+      prefixes: ["I am a", "we are", "our adviser is a", "speaking as a", "registered as an"]
+      suffixes: ["investment adviser", "research analyst", "stock broker"]
+    hi:
+      prefixes: ["मैं एक", "हम एक", "हमारे सलाहकार", "मैं पंजीकृत", "हमारी टीम में"]
+      suffixes: ["निवेश सलाहकार हैं", "रिसर्च एनालिस्ट है", "स्टॉक ब्रोकर है"]
+    hinglish:
+      prefixes: ["main ek", "hum ek", "hamare adviser", "registered as", "meri team mein"]
+      suffixes: ["investment adviser", "research analyst", "stock broker"]
+R06:
+  severity: warning
+  chain_link: identity
+  languages:
+    en:
+      prefixes: ["SEBI registration number", "adviser registration ID", "research analyst ID", "broker registration number", "registration reference"]
+      suffixes: ["INH000000123", "INA000000123", "INZ000000123"]
+    hi:
+      prefixes: ["SEBI पंजीकरण संख्या", "सलाहकार पंजीकरण ID", "रिसर्च एनालिस्ट ID", "ब्रोकर पंजीकरण संख्या", "पंजीकरण संदर्भ"]
+      suffixes: ["INH000000123", "INA000000123", "INZ000000123"]
+    hinglish:
+      prefixes: ["SEBI registration number", "adviser ka registration ID", "research analyst ID", "broker registration number", "registration reference"]
+      suffixes: ["INH000000123", "INA000000123", "INZ000000123"]
+R07:
+  severity: warning
+  chain_link: message
+  languages:
+    en:
+      prefixes: ["sure-shot", "insider", "operator's", "profit screenshot shows", "confidential market"]
+      suffixes: ["tip", "trade", "signal", "profit", "call"]
+    hi:
+      prefixes: ["पक्का", "अंदरूनी", "ऑपरेटर का", "लाभ का स्क्रीनशॉट", "गुप्त बाज़ार"]
+      suffixes: ["टिप", "सौदा", "संकेत", "मुनाफ़ा", "कॉल"]
+    hinglish:
+      prefixes: ["sure-shot", "insider", "operator ka", "profit screenshot", "secret market"]
+      suffixes: ["tip", "trade", "signal", "munafa", "call"]
+R08:
+  severity: warning
+  chain_link: payment
+  languages:
+    en:
+      prefixes: ["send the payment to", "transfer funds to", "scan this QR to pay", "pay through", "deposit into"]
+      suffixes: ["my personal account", "this UPI ID", "the named recipient", "an individual account", "this payment handle"]
+    hi:
+      prefixes: ["भुगतान यहाँ भेजें", "रकम इस खाते में डालें", "QR स्कैन करके भुगतान करें", "पैसे भेजें", "जमा करें"]
+      suffixes: ["मेरे निजी खाते में", "इस UPI ID पर", "दिए गए प्राप्तकर्ता को", "किसी व्यक्ति के खाते में", "इस भुगतान पते पर"]
+    hinglish:
+      prefixes: ["payment yahan bhejo", "funds transfer karo", "QR scan karke pay karo", "paise bhejo", "deposit karo"]
+      suffixes: ["mere personal account mein", "is UPI ID par", "named recipient ko", "individual account mein", "payment handle par"]
+R09:
+  severity: warning
+  chain_link: payment
+  languages:
+    en:
+      prefixes: ["pay a", "submit a", "add the", "release funds with a", "withdraw after paying a"]
+      suffixes: ["registration fee", "refundable deposit", "tax charge", "unlock fee", "release charge"]
+    hi:
+      prefixes: ["जमा करें", "भुगतान करें", "पहले दें", "निकासी के लिए भरें", "रकम खोलने हेतु दें"]
+      suffixes: ["पंजीकरण शुल्क", "वापसी योग्य जमा", "कर शुल्क", "अनलॉक शुल्क", "रिलीज़ शुल्क"]
+    hinglish:
+      prefixes: ["pay karo", "submit karo", "pehle do", "withdraw karne ko bharo", "fund release ke liye do"]
+      suffixes: ["registration fee", "refundable deposit", "tax charge", "unlock fee", "release charge"]
+R10:
+  severity: warning
+  chain_link: platform
+  languages:
+    en:
+      prefixes: ["install", "download", "open", "allow remote access with", "share your screen using"]
+      suffixes: ["this APK", "this app", "AnyDesk", "TeamViewer", "the chat attachment"]
+    hi:
+      prefixes: ["इंस्टॉल करें", "डाउनलोड करें", "खोलें", "रिमोट एक्सेस दें", "स्क्रीन साझा करें"]
+      suffixes: ["यह APK", "यह ऐप", "AnyDesk", "TeamViewer", "चैट में भेजी फ़ाइल"]
+    hinglish:
+      prefixes: ["install karo", "download karo", "open karo", "remote access do", "screen share karo"]
+      suffixes: ["ye APK", "ye app", "AnyDesk", "TeamViewer", "chat attachment"]
+R11:
+  severity: warning
+  chain_link: platform
+  languages:
+    en:
+      prefixes: ["official SEBI page is", "SEBI login is at", "NSE account page at", "NPCI portal at", "cybercrime portal at"]
+      suffixes: ["sebi-login.example", "sebi-verify.example", "nse-account.example", "npci-help.example", "cybercrime-alert.example"]
+    hi:
+      prefixes: ["आधिकारिक SEBI पेज", "SEBI लॉगिन यहाँ", "NSE खाता पेज", "NPCI पोर्टल", "साइबर अपराध पोर्टल"]
+      suffixes: ["sebi-login.example", "sebi-verify.example", "nse-account.example", "npci-help.example", "cybercrime-alert.example"]
+    hinglish:
+      prefixes: ["official SEBI page", "SEBI login yahan", "NSE account page", "NPCI portal", "cybercrime portal"]
+      suffixes: ["sebi-login.example", "sebi-verify.example", "nse-account.example", "npci-help.example", "cybercrime-alert.example"]
+R12:
+  severity: warning
+  chain_link: platform
+  languages:
+    en:
+      prefixes: ["open the shortened link", "visit this IP address", "follow this punycode link", "click the short URL", "download from this unfamiliar site"]
+      suffixes: ["bit.ly/offer", "192.0.2.1/login", "xn--paypa1.example", "tinyurl.com/sample", "unknown.example/download.apk"]
+    hi:
+      prefixes: ["छोटा किया लिंक खोलें", "इस IP पते पर जाएँ", "प्यूनिकोड लिंक खोलें", "छोटे URL पर क्लिक करें", "इस अनजान साइट से डाउनलोड करें"]
+      suffixes: ["bit.ly/offer", "192.0.2.1/login", "xn--paypa1.example", "tinyurl.com/sample", "unknown.example/download.apk"]
+    hinglish:
+      prefixes: ["short link open karo", "is IP address par jao", "punycode link kholo", "short URL par click karo", "unknown site se download karo"]
+      suffixes: ["bit.ly/offer", "192.0.2.1/login", "xn--paypa1.example", "tinyurl.com/sample", "unknown.example/download.apk"]
+R13:
+  severity: warning
+  chain_link: platform
+  languages:
+    en:
+      prefixes: ["Example Brokerage points to", "Example AMC link uses", "Sample Securities login is", "Example Wealth directs users to", "Sample Finance app opens"]
+      suffixes: ["another-site.example", "login-help.example", "not-listed.example"]
+    hi:
+      prefixes: ["Example Brokerage का लिंक", "Example AMC का पेज", "Sample Securities लॉगिन", "Example Wealth भेजता है", "Sample Finance ऐप खोलता है"]
+      suffixes: ["another-site.example", "login-help.example", "not-listed.example"]
+    hinglish:
+      prefixes: ["Example Brokerage ka link", "Example AMC ka page", "Sample Securities login", "Example Wealth bhejta hai", "Sample Finance app kholta hai"]
+      suffixes: ["another-site.example", "login-help.example", "not-listed.example"]
+R14:
+  severity: critical
+  chain_link: message
+  languages:
+    en:
+      prefixes: ["send your", "share the", "tell me your", "enter your", "provide the"]
+      suffixes: ["OTP", "PIN", "password"]
+    hi:
+      prefixes: ["अपना", "कृपया अपना", "मुझे अपना", "यहाँ अपना", "अपने खाते का"]
+      suffixes: ["OTP भेजें", "PIN बताएं", "पासवर्ड दर्ज करें"]
+    hinglish:
+      prefixes: ["apna", "please apna", "mujhe apna", "yahan apna", "kripya apna"]
+      suffixes: ["OTP bhejo", "PIN batao", "password enter karo"]
+R15:
+  severity: warning
+  chain_link: message
+  languages:
+    en:
+      prefixes: ["keep this", "do not tell", "don't tell", "add your", "invite your"]
+      suffixes: ["private from family", "friends without telling them", "relatives to our group"]
+    hi:
+      prefixes: ["इसे", "परिवार को", "किसी को", "अपने दोस्तों को", "रिश्तेदारों को"]
+      suffixes: ["गुप्त रखें", "मत बताएं", "बिना बताए जोड़ें", "समूह में बुलाएँ", "चुपचाप शामिल करें"]
+    hinglish:
+      prefixes: ["isko", "family ko", "kisi ko", "apne friends ko", "relatives ko"]
+      suffixes: ["secret rakho", "mat batao", "bina bataye add karo", "group mein bulao", "chupke se jodo"]
+R16:
+  severity: warning
+  chain_link: payment
+  languages:
+    en:
+      prefixes: ["withdrawal is", "my profit cannot be", "funds are", "the app blocks", "account payout remains"]
+      suffixes: ["blocked until fees", "locked until tax", "unavailable until deposit", "held pending unlock", "stopped until payment"]
+    hi:
+      prefixes: ["निकासी", "मेरा लाभ", "रकम", "ऐप भुगतान", "खाते की निकासी"]
+      suffixes: ["शुल्क तक रोकी गई है", "कर तक लॉक है", "जमा तक उपलब्ध नहीं", "अनलॉक लंबित है", "भुगतान तक बंद है"]
+    hinglish:
+      prefixes: ["withdrawal", "mera profit", "funds", "app payout", "account withdrawal"]
+      suffixes: ["fee tak blocked hai", "tax tak locked hai", "deposit tak unavailable hai", "unlock pending hai", "payment tak stopped hai"]
+R17:
+  severity: critical
+  chain_link: payment
+  languages:
+    en:
+      prefixes: ["claimed firm name", "adviser name", "company identity", "offer identity", "claimed business"]
+      suffixes: ["differs from recipient name", "does not match payment recipient", "and payee are different", "versus the account holder", "is unlike the payee"]
+    hi:
+      prefixes: ["बताई गई फर्म का नाम", "सलाहकार का नाम", "कंपनी की पहचान", "प्रस्ताव की पहचान", "बताया गया कारोबार"]
+      suffixes: ["प्राप्तकर्ता से अलग है", "भुगतान पाने वाले से मेल नहीं खाता", "और भुगतान नाम अलग हैं", "खाताधारक से अलग है", "प्राप्तकर्ता जैसा नहीं है"]
+    hinglish:
+      prefixes: ["claimed firm name", "adviser ka naam", "company identity", "offer identity", "claimed business"]
+      suffixes: ["recipient se alag hai", "payment recipient se match nahi karta", "aur payee alag hain", "account holder se different hai", "payee jaisa nahi hai"]
+R18:
+  severity: warning
+  chain_link: platform
+  languages:
+    en:
+      prefixes: ["lookalike", "mixed-script", "copied Cyrillic", "homoglyph", "imitation"]
+      suffixes: ["domain in the link", "letter in the URL", "account name", "character in the website", "brand spelling"]
+    hi:
+      prefixes: ["मिलता-जुलता", "मिश्रित लिपि वाला", "कॉपी किया गया सिरिलिक", "होमोग्लिफ़", "नकली जैसा"]
+      suffixes: ["डोमेन लिंक में", "अक्षर URL में", "खाते के नाम में", "वेबसाइट के अक्षर में", "ब्रांड की वर्तनी में"]
+    hinglish:
+      prefixes: ["lookalike", "mixed-script", "copied Cyrillic", "homoglyph", "imitation"]
+      suffixes: ["domain link mein", "letter URL mein", "account name mein", "website character mein", "brand spelling mein"]

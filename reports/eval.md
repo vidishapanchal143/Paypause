@@ -2,8 +2,8 @@
 
 **Measured on synthetic/hand-written data, not real-world performance.**
 
-- Run date: 2026-12-16T14:20:57.249530+00:00
-- Git commit: fbbb649e35feeb4cf23da42aa4c31332cf5baa66
+- Run date: 2026-12-16T16:24:16.559736+00:00
+- Git commit: 85a9440edccd8177cc4530528703407c685b0980
 - Data provenance: synthetic training data; handwritten-synthetic seen development set; no real-world samples
 - Dataset sizes: 900 synthetic, 80 seen handwritten development records
 - Distinct synthetic template groups: 40

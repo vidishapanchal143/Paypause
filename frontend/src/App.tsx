@@ -124,7 +124,7 @@ function MetricsTable({ systems, language }: { systems: Record<string, EvalMetri
     ml_only: t("mlOnly"),
     hybrid: t("hybrid"),
   };
-  return <div className="table-scroll"><table><thead><tr><th>{t("metricSystem")}</th><th>{t("precision")}</th><th>{t("recall")}</th><th>{t("f1")}</th><th>{t("fpr")}</th><th>{t("confusion")}</th></tr></thead>
+  return <div className="table-scroll" tabIndex={0}><table><thead><tr><th>{t("metricSystem")}</th><th>{t("precision")}</th><th>{t("recall")}</th><th>{t("f1")}</th><th>{t("fpr")}</th><th>{t("confusion")}</th></tr></thead>
     <tbody>{Object.entries(systems).map(([system, metrics]) => <tr key={system}><th>{systemNames[system] ?? system.replaceAll("_", " ")}</th><td>{metrics.precision.toFixed(3)}</td><td>{metrics.recall.toFixed(3)}</td><td>{metrics.f1.toFixed(3)}</td><td>{metrics.false_positive_rate.toFixed(3)}</td><td>{metrics.confusion_matrix.true_negative} / {metrics.confusion_matrix.false_positive} / {metrics.confusion_matrix.false_negative} / {metrics.confusion_matrix.true_positive}</td></tr>)}</tbody>
   </table></div>;
 }
@@ -331,7 +331,7 @@ export default function App() {
                 <label>{t("ruleChain")}<select value={ruleChainFilter} onChange={(event) => setRuleChainFilter(event.target.value)}><option value="all">All</option><option value="message">Message</option><option value="identity">Identity</option><option value="platform">Platform</option><option value="payment">Payment</option></select></label>
                 <label>{t("ruleSeverity")}<select value={ruleSeverityFilter} onChange={(event) => setRuleSeverityFilter(event.target.value)}><option value="all">All</option><option value="critical">Critical</option><option value="warning">Warning</option><option value="info">Info</option></select></label>
               </div>
-              <div className="table-scroll"><table>
+              <div className="table-scroll" tabIndex={0}><table>
               <thead><tr><th>ID</th><th>{t("findings")}</th><th>{t("ruleSeverity")}</th><th>{t("ruleChain")}</th><th>{t("ruleStatus")}</th></tr></thead>
               <tbody>{rules.filter((rule) => {
                 const matchesSearch = `${rule.id} ${rule.title}`.toLowerCase().includes(ruleSearch.toLowerCase());
@@ -395,10 +395,10 @@ export default function App() {
               {evalReport.hybrid_vs_rules && <><h2>{t("hybridVsRules")}</h2><ul>{Object.entries(evalReport.hybrid_vs_rules).map(([dataset, comparison]) => <li key={dataset}>{localizedDataset(dataset, language)}: {t("hybrid")} {t(`result${comparison.result[0].toUpperCase()}${comparison.result.slice(1)}`)}; {t("f1Difference")} {comparison.hybrid_f1_delta_vs_rules.toFixed(3)}.</li>)}</ul></>}
               {evalReport.per_language && <><h2>{t("languageBreakdown")}</h2>{Object.entries(evalReport.per_language).map(([dataset, groups]) => <div key={dataset}><h3>{localizedDataset(dataset, language)}</h3>{Object.entries(groups).map(([groupLanguage, systems]) => <div key={groupLanguage}><h4>{groupLanguage === "en" ? "English" : groupLanguage === "hi" ? (language === "hi" ? "हिन्दी" : "Hindi") : groupLanguage}</h4><MetricsTable systems={systems} language={language} /></div>)}</div>)}</>}
               {evalReport.per_scam_type && <><h2>{t("scamBreakdown")}</h2>{Object.entries(evalReport.per_scam_type).map(([dataset, groups]) => <div key={dataset}><h3>{localizedDataset(dataset, language)}</h3>{Object.entries(groups).map(([category, systems]) => <div key={category}><h4>{category}</h4><MetricsTable systems={systems} language={language} /></div>)}</div>)}</>}
-              {evalReport.entity_extraction && <><h2>{t("entityMetrics")}</h2><div className="table-scroll"><table><thead><tr><th>{t("entityType")}</th><th>{t("precision")}</th><th>{t("recall")}</th><th>{t("entityCounts")}</th></tr></thead><tbody>{Object.entries(evalReport.entity_extraction).map(([entity, metrics]) => <tr key={entity}><th>{entity}</th><td>{metrics.precision.toFixed(3)}</td><td>{metrics.recall.toFixed(3)}</td><td>{metrics.true_positive} / {metrics.false_positive} / {metrics.false_negative}</td></tr>)}</tbody></table></div></>}
+              {evalReport.entity_extraction && <><h2>{t("entityMetrics")}</h2><div className="table-scroll" tabIndex={0}><table><thead><tr><th>{t("entityType")}</th><th>{t("precision")}</th><th>{t("recall")}</th><th>{t("entityCounts")}</th></tr></thead><tbody>{Object.entries(evalReport.entity_extraction).map(([entity, metrics]) => <tr key={entity}><th>{entity}</th><td>{metrics.precision.toFixed(3)}</td><td>{metrics.recall.toFixed(3)}</td><td>{metrics.true_positive} / {metrics.false_positive} / {metrics.false_negative}</td></tr>)}</tbody></table></div></>}
               {evalReport.misclassified_examples && <details className="misclassified">
                 <summary>{t("misclassified")} ({evalReport.misclassified_examples.length})</summary>
-                <div className="table-scroll"><table><thead><tr><th>{t("exampleId")}</th><th>{t("dataset")}</th><th>{t("metricSystem")}</th><th>{t("languageLabel")}</th><th>{t("expectedLabel")}</th><th>{t("predictedLabel")}</th><th>{t("textLabel")}</th></tr></thead>
+                <div className="table-scroll" tabIndex={0}><table><thead><tr><th>{t("exampleId")}</th><th>{t("dataset")}</th><th>{t("metricSystem")}</th><th>{t("languageLabel")}</th><th>{t("expectedLabel")}</th><th>{t("predictedLabel")}</th><th>{t("textLabel")}</th></tr></thead>
                   <tbody>{evalReport.misclassified_examples.map((item, index) => <tr key={`${item.id}-${item.system}-${index}`}><th>{item.id}</th><td>{item.dataset}</td><td>{item.system}</td><td>{item.language}</td><td>{item.expected}</td><td>{item.predicted}</td><td>{item.text}</td></tr>)}</tbody>
                 </table></div>
               </details>}
@@ -534,7 +534,7 @@ export default function App() {
               </section>}
               {result.entities.length > 0 && <section className="entity-table">
                 <h3>{language === "hi" ? "निकाली गई जानकारी" : "Extracted entities"}</h3>
-                <div className="table-scroll"><table>
+                <div className="table-scroll" tabIndex={0}><table>
                   <thead><tr><th>{language === "hi" ? "प्रकार" : "Type"}</th><th>{language === "hi" ? "मान" : "Value"}</th><th>{language === "hi" ? "संदर्भ" : "Confidence note"}</th></tr></thead>
                   <tbody>{result.entities.map((entity, index) => <tr key={`${entity.type}-${index}`}><th>{entity.type}</th><td>{entity.type === "upi_id" || entity.type === "account" ? "••••••" : entity.value}</td><td>{entity.confidence_note}</td></tr>)}</tbody>
                 </table></div>

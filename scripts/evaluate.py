@@ -1,7 +1,4 @@
-"""Evaluate rules, a grouped-CV text model, and their hybrid.
-
-Handwritten examples are held out from every training and model-selection step.
-"""
+"""Evaluate rules and calibrated models without training on development or blind data."""
 
 import json
 import subprocess
@@ -30,8 +27,17 @@ from ml.train import (  # noqa: E402
 
 SYNTHETIC_PATH = ROOT / "data" / "synthetic" / "messages.jsonl"
 HANDWRITTEN_PATH = ROOT / "data" / "handwritten_eval" / "messages.jsonl"
+BLIND_TEST_DIR = ROOT / "data" / "blind_test"
 POSITIVE_LABEL = "scam"
 LABELS = ["benign", POSITIVE_LABEL]
+OPERATING_POINTS = {
+    "high_risk_only": "HIGH-RISK INDICATORS FOUND",
+    "high_risk_or_verification_required": (
+        "HIGH-RISK INDICATORS FOUND or VERIFICATION REQUIRED"
+    ),
+}
+ML_HIGH_THRESHOLD = 0.5
+ML_REVIEW_THRESHOLD = 0.25
 
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -44,7 +50,9 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
 def git_commit() -> str:
     try:
         return subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True,
+            ["git", "rev-parse", "HEAD"],
+            cwd=ROOT,
+            text=True,
             stderr=subprocess.DEVNULL,
         ).strip()
     except (FileNotFoundError, subprocess.CalledProcessError):
@@ -74,70 +82,163 @@ def metric_summary(actual: list[str], predicted: list[str]) -> dict[str, Any]:
     }
 
 
-def rule_predictions(rows: list[dict[str, Any]]) -> list[str]:
-    predictions: list[str] = []
-    for row in rows:
-        analysis = analyze(AnalyzeRequest(message=row["text"]))
-        predictions.append(
-            POSITIVE_LABEL
-            if analysis["overall_level"] == "HIGH-RISK INDICATORS FOUND"
-            else "benign"
-        )
-    return predictions
+def scam_probabilities(model: Any, texts: list[str]) -> list[float]:
+    if not texts:
+        return []
+    classes = list(model.classes_)
+    if POSITIVE_LABEL not in classes:
+        raise ValueError("The calibrated model does not expose the expected scam class")
+    class_index = classes.index(POSITIVE_LABEL)
+    return [float(row[class_index]) for row in model.predict_proba(texts)]
 
 
-def grouped_oof_predictions(rows: list[dict[str, Any]]) -> list[str]:
+def grouped_oof_probabilities(rows: list[dict[str, Any]]) -> list[float]:
     texts = [row["text"] for row in rows]
     labels = [row["label"] for row in rows]
     groups = [row["template_id"] for row in rows]
     outer_splits = make_group_splits(texts, labels, groups)
-    predictions = ["benign"] * len(rows)
-    for train_indices, test_indices in outer_splits:
-        train_texts = [texts[index] for index in train_indices]
-        train_labels = [labels[index] for index in train_indices]
-        train_groups = [groups[index] for index in train_indices]
-        inner_splits = make_group_splits(train_texts, train_labels, train_groups)
+    predictions = [0.0] * len(rows)
+    for training_indices, validation_indices in outer_splits:
+        training_texts = [texts[index] for index in training_indices]
+        training_labels = [labels[index] for index in training_indices]
+        training_groups = [groups[index] for index in training_indices]
+        inner_splits = make_group_splits(
+            training_texts, training_labels, training_groups
+        )
         model = build_estimator(inner_splits)
-        model.fit(train_texts, train_labels)
-        fold_predictions = model.predict([texts[index] for index in test_indices])
-        for index, prediction in zip(test_indices, fold_predictions, strict=True):
-            predictions[index] = str(prediction)
+        model.fit(training_texts, training_labels)
+        fold_probabilities = scam_probabilities(
+            model, [texts[index] for index in validation_indices]
+        )
+        for index, probability in zip(
+            validation_indices, fold_probabilities, strict=True
+        ):
+            predictions[index] = probability
     return predictions
 
 
-def fitted_model_predictions(rows: list[dict[str, Any]]) -> list[str]:
+def fitted_model_probabilities(rows: list[dict[str, Any]]) -> list[float]:
     if not MODEL_PATH.exists():
         train()
     model = joblib.load(MODEL_PATH)
-    return [str(value) for value in model.predict([row["text"] for row in rows])]
+    return scam_probabilities(model, [row["text"] for row in rows])
 
 
-def system_predictions(rows: list[dict[str, Any]], ml_predictions: list[str]) -> dict[str, list[str]]:
-    rule_only = rule_predictions(rows)
+def rule_levels(rows: list[dict[str, Any]]) -> list[str]:
+    return [
+        str(analyze(AnalyzeRequest(message=row["text"]), include_ml=False)["overall_level"])
+        for row in rows
+    ]
+
+
+def system_levels(
+    rows: list[dict[str, Any]], ml_probabilities: list[float]
+) -> dict[str, list[str]]:
+    rules = rule_levels(rows)
+    ml = [
+        "HIGH-RISK INDICATORS FOUND"
+        if probability >= ML_HIGH_THRESHOLD
+        else "VERIFICATION REQUIRED"
+        if probability >= ML_REVIEW_THRESHOLD
+        else "NO OBVIOUS INDICATORS FOUND"
+        for probability in ml_probabilities
+    ]
+    hybrid = [
+        "HIGH-RISK INDICATORS FOUND"
+        if rule_level == "HIGH-RISK INDICATORS FOUND"
+        else "VERIFICATION REQUIRED"
+        if rule_level == "VERIFICATION REQUIRED"
+        or probability >= ML_REVIEW_THRESHOLD
+        else "NO OBVIOUS INDICATORS FOUND"
+        for rule_level, probability in zip(rules, ml_probabilities, strict=True)
+    ]
+    return {"rules_only": rules, "ml_only": ml, "hybrid": hybrid}
+
+
+def positive_at(level: str, operating_point: str) -> bool:
+    if operating_point == "high_risk_only":
+        return level == "HIGH-RISK INDICATORS FOUND"
+    return level in {"HIGH-RISK INDICATORS FOUND", "VERIFICATION REQUIRED"}
+
+
+def metrics_at_point(
+    rows: list[dict[str, Any]],
+    predictions: dict[str, list[str]],
+    operating_point: str,
+) -> dict[str, dict[str, Any]]:
+    actual = [row["label"] for row in rows]
     return {
-        "rules_only": rule_only,
-        "ml_only": ml_predictions,
-        "hybrid": [
-            POSITIVE_LABEL if rule == POSITIVE_LABEL or ml == POSITIVE_LABEL else "benign"
-            for rule, ml in zip(rule_only, ml_predictions, strict=True)
-        ],
+        system: metric_summary(
+            actual,
+            [
+                POSITIVE_LABEL if positive_at(level, operating_point) else "benign"
+                for level in levels
+            ],
+        )
+        for system, levels in predictions.items()
     }
 
 
+def benign_false_positives(
+    rows: list[dict[str, Any]],
+    predictions: dict[str, list[str]],
+    operating_point: str,
+    dataset_name: str,
+) -> dict[str, list[dict[str, str]]]:
+    result: dict[str, list[dict[str, str]]] = {}
+    for system, levels in predictions.items():
+        result[system] = [
+            {
+                "dataset": dataset_name,
+                "system": system,
+                "id": str(row.get("id", index)),
+                "language": str(row.get("language", "unknown")),
+                "text": str(row["text"]),
+                "predicted_level": level,
+            }
+            for index, (row, level) in enumerate(zip(rows, levels, strict=True))
+            if row["label"] == "benign" and positive_at(level, operating_point)
+        ]
+    return result
+
+
+def operating_point_reports(
+    datasets: dict[str, tuple[list[dict[str, Any]], dict[str, list[str]]]],
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    report: dict[str, Any] = {}
+    false_positives: dict[str, Any] = {}
+    for operating_point, positive_definition in OPERATING_POINTS.items():
+        report[operating_point] = {"positive_definition": positive_definition}
+        false_positives[operating_point] = {}
+        for dataset_name, (rows, predictions) in datasets.items():
+            report[operating_point][dataset_name] = metrics_at_point(
+                rows, predictions, operating_point
+            )
+            false_positives[operating_point][dataset_name] = benign_false_positives(
+                rows, predictions, operating_point, dataset_name
+            )
+    return report, false_positives
+
+
 def metrics_by_field(
-    rows: list[dict[str, Any]], predictions: dict[str, list[str]], field: str
+    rows: list[dict[str, Any]],
+    predictions: dict[str, list[str]],
+    field: str,
 ) -> dict[str, dict[str, Any]]:
     result: dict[str, dict[str, Any]] = {}
-    values = sorted({str(row.get(field, "unknown")) for row in rows})
-    for value in values:
-        indices = [index for index, row in enumerate(rows) if str(row.get(field, "unknown")) == value]
-        result[value] = {
-            system: metric_summary(
-                [rows[index]["label"] for index in indices],
-                [predictions[system][index] for index in indices],
-            )
-            for system in predictions
-        }
+    for value in sorted({str(row.get(field, "unknown")) for row in rows}):
+        indices = [
+            index for index, row in enumerate(rows)
+            if str(row.get(field, "unknown")) == value
+        ]
+        result[value] = metrics_at_point(
+            [rows[index] for index in indices],
+            {
+                system: [levels[index] for index in indices]
+                for system, levels in predictions.items()
+            },
+            "high_risk_only",
+        )
     return result
 
 
@@ -154,7 +255,10 @@ def entity_metrics(datasets: list[list[dict[str, Any]]]) -> dict[str, Any]:
                 for entity in extract_entities(row["text"])
             }
             for entity_type, _ in expected | found:
-                counts.setdefault(entity_type, {"true_positive": 0, "false_positive": 0, "false_negative": 0})
+                counts.setdefault(
+                    entity_type,
+                    {"true_positive": 0, "false_positive": 0, "false_negative": 0},
+                )
             for entity in expected & found:
                 counts[entity[0]]["true_positive"] += 1
             for entity in found - expected:
@@ -162,25 +266,32 @@ def entity_metrics(datasets: list[list[dict[str, Any]]]) -> dict[str, Any]:
             for entity in expected - found:
                 counts[entity[0]]["false_negative"] += 1
     for values in counts.values():
-        tp, fp, fn = values["true_positive"], values["false_positive"], values["false_negative"]
+        tp, fp, fn = (
+            values["true_positive"],
+            values["false_positive"],
+            values["false_negative"],
+        )
         values["precision"] = tp / (tp + fp) if tp + fp else 0.0
         values["recall"] = tp / (tp + fn) if tp + fn else 0.0
     return counts
 
 
 def misclassifications(
-    rows: list[dict[str, Any]], predictions: dict[str, list[str]], dataset_name: str
+    rows: list[dict[str, Any]],
+    predictions: dict[str, list[str]],
+    dataset_name: str,
 ) -> list[dict[str, str]]:
     errors = []
-    for system, predicted_labels in predictions.items():
-        for row, predicted in zip(rows, predicted_labels, strict=True):
+    for system, levels in predictions.items():
+        for index, (row, level) in enumerate(zip(rows, levels, strict=True)):
+            predicted = POSITIVE_LABEL if positive_at(level, "high_risk_only") else "benign"
             if row["label"] != predicted:
                 errors.append(
                     {
                         "dataset": dataset_name,
                         "system": system,
-                        "id": str(row["id"]),
-                        "language": str(row["language"]),
+                        "id": str(row.get("id", index)),
+                        "language": str(row.get("language", "unknown")),
                         "expected": str(row["label"]),
                         "predicted": predicted,
                         "text": str(row["text"]),
@@ -189,39 +300,79 @@ def misclassifications(
     return errors
 
 
+def aggregate_blind_metrics(
+    rows: list[dict[str, Any]], ml_probabilities: list[float]
+) -> dict[str, Any]:
+    if len(rows) != len(ml_probabilities):
+        raise ValueError("Blind-test rows and predictions must have equal lengths")
+    predictions = system_levels(rows, ml_probabilities)
+    return {
+        "record_count": len(rows),
+        "operating_points": {
+            point: metrics_at_point(rows, predictions, point)
+            for point in OPERATING_POINTS
+        },
+    }
+
+
+def blind_test_report() -> dict[str, Any]:
+    if not BLIND_TEST_DIR.is_dir():
+        return {"status": "not_provided", "message": "blind test: not provided"}
+
+    files = sorted(BLIND_TEST_DIR.glob("*.jsonl"))
+    rows = [row for path in files for row in load_jsonl(path)]
+    if not rows:
+        return {"status": "provided_without_records"}
+    if any(
+        not isinstance(row.get("text"), str) or row.get("label") not in LABELS
+        for row in rows
+    ):
+        raise ValueError("Blind-test JSONL rows require text and a benign/scam label")
+    probabilities = fitted_model_probabilities(rows)
+    return {
+        "status": "evaluated",
+        **aggregate_blind_metrics(rows, probabilities),
+    }
+
+
 def evaluate() -> dict[str, Any]:
     synthetic = load_synthetic()
     handwritten = load_jsonl(HANDWRITTEN_PATH)
     if len(handwritten) < 80:
-        raise ValueError("Handwritten evaluation set must contain at least 80 records")
+        raise ValueError("Handwritten development set must contain at least 80 records")
     if any(row.get("source") != "handwritten-synthetic" for row in handwritten):
-        raise ValueError("Handwritten evaluation records must be marked handwritten-synthetic")
+        raise ValueError("Handwritten development records must be marked handwritten-synthetic")
 
-    synthetic_predictions = system_predictions(synthetic, grouped_oof_predictions(synthetic))
-    handwritten_predictions = system_predictions(handwritten, fitted_model_predictions(handwritten))
-    reports = {
-        "synthetic_grouped_oof": {
-            system: metric_summary(
-                [row["label"] for row in synthetic], synthetic_predictions[system]
-            )
-            for system in synthetic_predictions
-        },
-        "handwritten_external": {
-            system: metric_summary(
-                [row["label"] for row in handwritten], handwritten_predictions[system]
-            )
-            for system in handwritten_predictions
-        },
+    datasets = {
+        "synthetic_grouped_oof": (
+            synthetic,
+            system_levels(synthetic, grouped_oof_probabilities(synthetic)),
+        ),
+        "handwritten_seen_dev": (
+            handwritten,
+            system_levels(handwritten, fitted_model_probabilities(handwritten)),
+        ),
     }
-    comparison = {}
-    for dataset_name, systems in reports.items():
+    operating_points, misclassified_benign = operating_point_reports(datasets)
+    high_risk_metrics = operating_points["high_risk_only"]
+    comparisons = {}
+    for dataset_name, systems in high_risk_metrics.items():
+        if dataset_name == "positive_definition":
+            continue
         delta = systems["hybrid"]["f1"] - systems["rules_only"]["f1"]
-        comparison[dataset_name] = {
+        comparisons[dataset_name] = {
             "hybrid_f1_delta_vs_rules": delta,
             "result": "better" if delta > 0 else "worse" if delta < 0 else "equal",
         }
-    errors = misclassifications(synthetic, synthetic_predictions, "synthetic_grouped_oof")
-    errors += misclassifications(handwritten, handwritten_predictions, "handwritten_external")
+
+    template_groups = len({row["template_id"] for row in synthetic})
+    training_splits = len(
+        make_group_splits(
+            [row["text"] for row in synthetic],
+            [row["label"] for row in synthetic],
+            [row["template_id"] for row in synthetic],
+        )
+    )
     try:
         import sklearn
         sklearn_version = sklearn.__version__
@@ -231,39 +382,61 @@ def evaluate() -> dict[str, Any]:
     report: dict[str, Any] = {
         "run_date": datetime.now(timezone.utc).isoformat(),
         "git_commit": git_commit(),
-        "data_provenance": "synthetic and handwritten-synthetic only; no real-world samples",
+        "data_provenance": (
+            "synthetic training data; handwritten-synthetic seen development set; "
+            "no real-world samples"
+        ),
         "training_data": {
             "source": "synthetic",
             "records": len(synthetic),
-            "template_id_group_count": len({row["template_id"] for row in synthetic}),
-            "group_kfold_splits": len(make_group_splits(
-                [row["text"] for row in synthetic],
-                [row["label"] for row in synthetic],
-                [row["template_id"] for row in synthetic],
-            )),
+            "template_id_group_count": template_groups,
+            "group_kfold_splits": training_splits,
             "group_field": "template_id",
-            "split_strategy": "GroupKFold; handwritten evaluation excluded from training and tuning",
-            "handwritten_used_for_training_or_tuning": False,
+            "split_strategy": "Nested GroupKFold by template_id; all folds are disjoint by group",
+            "handwritten_used_for_model_training_or_calibration": False,
+            "handwritten_seen_dev": True,
+            "handwritten_used_for_rule_development": True,
         },
-        "dataset_sizes": {"synthetic": len(synthetic), "handwritten": len(handwritten)},
-        "metrics": reports,
-        "hybrid_vs_rules": comparison,
+        "dataset_sizes": {
+            "synthetic": len(synthetic),
+            "handwritten_seen_dev": len(handwritten),
+        },
+        "operating_points": operating_points,
+        "metrics": {
+            dataset: systems
+            for dataset, systems in high_risk_metrics.items()
+            if dataset != "positive_definition"
+        },
+        "hybrid_vs_rules": comparisons,
         "per_language": {
-            "synthetic_grouped_oof": metrics_by_field(synthetic, synthetic_predictions, "language"),
-            "handwritten_external": metrics_by_field(handwritten, handwritten_predictions, "language"),
+            dataset: metrics_by_field(rows, predictions, "language")
+            for dataset, (rows, predictions) in datasets.items()
         },
         "per_scam_type": {
-            "synthetic_grouped_oof": metrics_by_field(synthetic, synthetic_predictions, "scam_type"),
-            "handwritten_external": metrics_by_field(handwritten, handwritten_predictions, "scam_type"),
+            dataset: metrics_by_field(rows, predictions, "scam_type")
+            for dataset, (rows, predictions) in datasets.items()
         },
         "entity_extraction": entity_metrics([synthetic, handwritten]),
-        "misclassified_examples": errors,
+        "misclassified_examples": [
+            *misclassifications(synthetic, datasets["synthetic_grouped_oof"][1], "synthetic_grouped_oof"),
+            *misclassifications(handwritten, datasets["handwritten_seen_dev"][1], "handwritten_seen_dev"),
+        ],
+        "misclassified_benign": misclassified_benign,
+        "thresholds": {
+            "ml_high_risk_probability": ML_HIGH_THRESHOLD,
+            "ml_verification_probability": ML_REVIEW_THRESHOLD,
+            "note": "Fixed diagnostic thresholds; not selected using the handwritten development set.",
+        },
+        "blind_test": blind_test_report(),
         "runtime_versions": {"scikit_learn": sklearn_version},
         "warning": "Measured on synthetic/hand-written data, not real-world performance.",
     }
+
     report_dir = ROOT / "reports"
     report_dir.mkdir(exist_ok=True)
-    (report_dir / "eval.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    (report_dir / "eval.json").write_text(
+        json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
     markdown = [
         "# PayPause Evaluation",
         "",
@@ -271,36 +444,54 @@ def evaluate() -> dict[str, Any]:
         "",
         f"- Run date: {report['run_date']}",
         f"- Git commit: {report['git_commit']}",
-        f"- Dataset sizes: {len(synthetic)} synthetic, {len(handwritten)} hand-written synthetic",
-        "- Handwritten set used for training or tuning: no",
+        f"- Data provenance: {report['data_provenance']}",
+        f"- Dataset sizes: {len(synthetic)} synthetic, {len(handwritten)} seen handwritten development records",
+        f"- Distinct synthetic template groups: {template_groups}",
+        f"- GroupKFold splits: {training_splits}",
+        f"- {report['blind_test']['message'] if report['blind_test']['status'] == 'not_provided' else 'Blind-test status: ' + report['blind_test']['status']}",
         "",
-        "## Metrics",
+        "## Operating-point metrics",
         "",
-        "| Dataset | System | Precision | Recall | F1 | False-positive rate |",
-        "|---|---|---:|---:|---:|---:|",
     ]
-    for dataset_name, systems in reports.items():
-        for system_name, metrics in systems.items():
-            markdown.append(
-                f"| {dataset_name} | {system_name} | {metrics['precision']:.4f} | "
-                f"{metrics['recall']:.4f} | {metrics['f1']:.4f} | "
-                f"{metrics['false_positive_rate']:.4f} |"
-            )
-    markdown.extend(["", "## Hybrid versus rules-only", ""])
-    for dataset_name, result in comparison.items():
-        markdown.append(
-            f"- {dataset_name}: hybrid is {result['result']} than rules-only "
-            f"by an F1 delta of {result['hybrid_f1_delta_vs_rules']:.4f}."
+    for point, details in operating_points.items():
+        markdown.extend(
+            [
+                f"### {point.replace('_', ' ').title()}",
+                "",
+                f"Positive = {details['positive_definition']}.",
+                "",
+                "| Dataset | System | Precision | Recall | F1 | False-positive rate |",
+                "|---|---|---:|---:|---:|---:|",
+            ]
         )
-    markdown.extend(["", "## Confusion matrices", ""])
-    for dataset_name, systems in reports.items():
-        for system_name, metrics in systems.items():
-            markdown.append(f"- {dataset_name} / {system_name}: `{json.dumps(metrics['confusion_matrix'])}`")
-    markdown.extend(["", "## Limitations", "", "Scores reflect only synthetic or hand-written synthetic data."])
+        for dataset_name, systems in details.items():
+            if dataset_name == "positive_definition":
+                continue
+            for system, metrics in systems.items():
+                markdown.append(
+                    f"| {dataset_name} | {system} | {metrics['precision']:.4f} | "
+                    f"{metrics['recall']:.4f} | {metrics['f1']:.4f} | "
+                    f"{metrics['false_positive_rate']:.4f} |"
+                )
+    markdown.extend(["", "## Misclassified benign messages", ""])
+    for point, dataset_groups in misclassified_benign.items():
+        markdown.append(f"### {point.replace('_', ' ').title()}")
+        for dataset_name, systems in dataset_groups.items():
+            for system, examples in systems.items():
+                markdown.append(f"- {dataset_name} / {system}: {len(examples)}")
+                markdown.extend(f"  - {item['text']}" for item in examples)
+    markdown.extend(
+        [
+            "",
+            "## Limitations",
+            "",
+            "Synthetic data can overstate performance. The handwritten corpus is a seen development set, not an independent test set. Blind-test reporting, when present, contains aggregate metrics only and is never used for training or tuning.",
+        ]
+    )
     (report_dir / "eval.md").write_text("\n".join(markdown) + "\n", encoding="utf-8")
     return report
 
 
 if __name__ == "__main__":
     result = evaluate()
-    print(json.dumps(result["metrics"], indent=2))
+    print(json.dumps(result["operating_points"], indent=2, ensure_ascii=False))

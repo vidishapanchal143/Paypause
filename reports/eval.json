@@ -1,6 +1,6 @@
 {
-  "run_date": "2026-12-16T14:20:57.249530+00:00",
-  "git_commit": "fbbb649e35feeb4cf23da42aa4c31332cf5baa66",
+  "run_date": "2026-12-16T16:24:16.559736+00:00",
+  "git_commit": "85a9440edccd8177cc4530528703407c685b0980",
   "data_provenance": "synthetic training data; handwritten-synthetic seen development set; no real-world samples",
   "training_data": {
     "source": "synthetic",
