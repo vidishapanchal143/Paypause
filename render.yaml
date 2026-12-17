@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: paypause-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: PAYPAUSE_CORS_ORIGINS
+        sync: false
+      - key: PAYPAUSE_RATE_LIMIT
+        value: 60/minute

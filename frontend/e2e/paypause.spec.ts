@@ -81,7 +81,7 @@ test("switches all navigation and page copy to Hindi", async ({ page }) => {
   await expect(page.getByText(/संदेश, बताई गई पहचान, प्लेटफ़ॉर्म/)).toBeVisible();
   await page.getByRole("button", { name: "मूल्यांकन" }).click();
   await expect(page.getByRole("heading", { name: "मापा गया, प्रचार नहीं।" })).toBeVisible();
-  await expect(page.getByText(/सिंथेटिक\/हस्तलिखित डेटा पर मापा गया/)).toBeVisible();
+  await expect(page.getByText(/सिंथेटिक.*वास्तविक दुनिया के प्रदर्शन से नहीं/).first()).toBeVisible();
   await page.getByRole("button", { name: "सीमाएँ और गोपनीयता" }).click();
   await expect(page.getByRole("heading", { name: "जानें कि यह टूल क्या नहीं कर सकता।" })).toBeVisible();
   await expect(page.getByText(/यह पंजीकरण या प्रस्ताव की पुष्टि/)).toBeVisible();
@@ -94,8 +94,9 @@ test("benign sample is not presented as high risk", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("Load sample").selectOption("0");
   await page.getByRole("button", { name: "Check the offer" }).click();
-  await expect(page.getByText("VERIFICATION REQUIRED")).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText("NO OBVIOUS INDICATORS FOUND")).toBeVisible({ timeout: 15_000 });
   await expect(page.getByText("HIGH-RISK INDICATORS FOUND")).toHaveCount(0);
+  await expect(page.getByText("A missing warning sign does not establish the offer's status.")).toBeVisible();
 });
 
 test("evaluation page renders its empty state", async ({ page }) => {
@@ -105,6 +106,7 @@ test("evaluation page renders its empty state", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Evaluation" }).click();
   await expect(page.getByText("No evaluation report is available yet. Run the evaluation script to create one.")).toBeVisible();
+  await expect(page.getByText("Independent blind test: not yet run")).toBeVisible();
 });
 
 test("axe reports no accessibility violations on every page", async ({ page }) => {

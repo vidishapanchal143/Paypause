@@ -1,0 +1,5 @@
+{
+  "threshold": 0.3631715288326614,
+  "selection_data": "synthetic_grouped_oof",
+  "selection_method": "maximum binary scam F1"
+}

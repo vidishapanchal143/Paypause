@@ -6,7 +6,7 @@ The application runtime dependency licenses are intended to use MIT, Apache-2.0,
 
 ## License exception requiring disposition
 
-- `axe-core` 4.10.3 is MPL-2.0 and is a development-only dependency used by the requested accessibility tests. MPL-2.0 is outside the stated license allow-list. It is not imported by the production application bundle, but the project must obtain approval for this test-tool exception or replace it with an allowed tool before claiming full license compliance.
+- `axe-core` 4.10.3 and `@axe-core/playwright` 4.14.1 are development-only dependencies used by accessibility tests. `axe-core` is MPL-2.0, outside the stated license allow-list. Neither is imported by the production application bundle, but the project must obtain approval for this test-tool exception or replace it with an allowed tool before claiming full license compliance.
 - `@lhci/cli` is Apache-2.0 and `@playwright/test` is Apache-2.0. Their presence does not replace the required transitive license review.
 
 ## Design sources

@@ -12,3 +12,10 @@ venv/
 *.joblib
 frontend/.lighthouseci/
 *.tsbuildinfo
+data/blind_test/*.csv
+frontend/coverage/
+backend/.coverage
+.coverage
+frontend/.lighthouseci/
+*.tsbuildinfo
+data/blind_test/*.csv

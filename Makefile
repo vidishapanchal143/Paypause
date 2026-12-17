@@ -11,7 +11,7 @@ test:
 eval:
 	python scripts/generate_synthetic.py
 	python ml/train.py
-	python scripts/evaluate.py
+	python scripts/evaluate.py --skip-blind-test
 
 build:
 	docker compose build

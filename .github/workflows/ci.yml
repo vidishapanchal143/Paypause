@@ -16,7 +16,7 @@ jobs:
         run: cd backend && pytest tests/test_phase5_quality.py -k disabling_each_rule_breaks_its_positive_test -q
       - run: python scripts/generate_synthetic.py
       - run: python ml/train.py
-      - run: python scripts/evaluate.py
+      - run: python scripts/evaluate.py --skip-blind-test
       - name: Forbidden word and unverified-link audit
         run: python scripts/audit_spec.py
       - name: Dependency audit

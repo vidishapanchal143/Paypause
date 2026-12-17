@@ -2,13 +2,7 @@
 
 ## Repository copy of the specification
 
-The read-only `docs/BUILD_SPEC.md` remains a two-line pointer. The full specification was supplied as a conversation attachment and the audit is based on that brief; the source text is not available in the checkout for independent or CI review.
-
-```text
-# Build specification
-
-This document mirrors the approved PayPause implementation brief.
-```
+`docs/BUILD_SPEC.md` contains the full sections 0–15 specification. It was restored verbatim from the supplied attachment and section 6.6 was subsequently amended to remove UNKNOWN-only overall-level escalation.
 
 ## Clean-clone check is blocked
 
@@ -38,55 +32,127 @@ No Docker-served browser, `/api/health`, or `/api/analyze` result is claimed. Th
 - A human must review the `known_brands.json` entries, the non-exhaustive UPI patterns, and the If you lost money guidance for accuracy and unintended endorsement.
 - Deployment privacy and security checks remain: confirm proxy/hosting/observability logs omit message bodies, and review production CORS, HTTPS, CSP, security headers, rate limits, and secrets.
 - `axe-core` uses MPL-2.0, outside the stated license allow-list. The transitive license inventory still needs review; see [THIRD_PARTY.md](../THIRD_PARTY.md).
-- `pip-audit -r backend/requirements.txt` could not resolve pinned `mypy==1.15.0` in the temporary resolver environment. `pip-audit --local` was run against the existing backend virtual environment and reported `No known vulnerabilities found`.
 
 ## Latest measured validation
 
-The following are local workspace runs, not a GitHub Actions result:
-
-```text
-backend\.venv\Scripts\python.exe -m pytest -q
-178 passed, 37 warnings in 14.60s
-```
+These are local workspace results, not a GitHub Actions result. No blind-test CSV was opened or evaluated; the regular evaluator now refuses blind evaluation, and only a human-run `scripts/blind_eval.py` reads that input. Its unit test uses a two-row temporary CSV only.
 
 ```text
 backend\.venv\Scripts\python.exe -m pytest --cov=app --cov-report=term-missing -q
-178 passed, 37 warnings in 35.72s
-TOTAL                       355     17   95%
+188 passed, 37 warnings in 36.19s
+TOTAL                       398     21   95%
 ```
 
 ```text
 npm run test:coverage
 Test Files  2 passed (2)
-Tests       16 passed (16)
-Statements   : 57.87% ( 125/216 )
-Branches     : 49.54% ( 109/220 )
-Functions    : 58.76% ( 57/97 )
-Lines        : 63.42% ( 111/175 )
+Tests       20 passed (20)
+Statements   : 80.8% ( 202/250 )
+Branches     : 65.39% ( 172/263 )
+Functions    : 78.26% ( 90/115 )
+Lines        : 82.47% ( 160/194 )
 ```
 
 ```text
-npm run test:e2e
-5 passed (30.4s)
+npm run test:e2e -- --workers=1
+7 passed (2.0m)
+```
+
+The Playwright screenshot test saved 14 synthetic-input PNGs in `docs/screenshots/`: each requested desktop image is 1920x1080 and each mobile image is 390x844.
+
+```text
+npm run build
+✓ 2502 modules transformed.
+✓ built in 35.77s
 ```
 
 ```text
-npm run lighthouse
-Healthcheck passed!
-Running Lighthouse 1 time(s) on http://127.0.0.1:4173
-Done running Lighthouse!
-Done running autorun.
+npm run lint
+> eslint src
 ```
 
-The generated Lighthouse report measured performance 96, accessibility 100, best practices 100, and SEO 100. The report measured total blocking time at 229 ms; there was no server-readiness timeout.
+```text
+ruff check app tests scripts/evaluate.py scripts/blind_eval.py
+All checks passed!
+mypy app
+Success: no issues found in 14 source files
+```
 
 ```text
-backend\.venv\Scripts\pip-audit.exe -r requirements.txt
-No known vulnerabilities found
-
 npm audit --include=dev
 found 0 vulnerabilities
-
-python scripts\audit_spec.py
-Forbidden-word audit exit code: 0
+pip-audit -r backend\requirements.txt
+No known vulnerabilities found
+pip-audit --local
+No known vulnerabilities found
 ```
+
+```text
+npm ls --omit=dev @axe-core/playwright axe-core
+`-- (empty)
+No axe-core references found in production dist bundle
+```
+
+Three sequential `npm run lighthouse` runs all passed server readiness. Scores were:
+
+| Run | Performance | Accessibility | Best practices | SEO | FCP/LCP | TBT | CLS |
+|---|---:|---:|---:|---:|---|---|---:|
+| 1 | 88 | 100 | 100 | 100 | 0.9 s / 0.9 s | 470 ms | 0.001 |
+| 2 | 93 | 100 | 100 | 100 | 0.9 s / 0.9 s | 330 ms | 0.001 |
+| 3 | 91 | 100 | 100 | 100 | 0.9 s / 0.9 s | 380 ms | 0.001 |
+| Median | 91 | 100 | 100 | 100 | 0.9 s / 0.9 s | 380 ms | 0.001 |
+
+Run 1 printed a warning because performance was below the configured 0.90 assertion; LHCI exited successfully. Median performance met the threshold.
+
+```text
+docker compose config
+name: paypause
+backend PAYPAUSE_CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+backend PAYPAUSE_RATE_LIMIT: 60/minute
+frontend VITE_API_URL: http://localhost:8000
+```
+
+```text
+render.yaml: paypause-api
+vercel.json: vite
+```
+
+```text
+backend\.venv\Scripts\python.exe scripts\evaluate.py --skip-blind-test
+```
+
+The generated report records `run_date=2026-12-17T07:46:57.130988+00:00`, 900 synthetic records, 80 seen handwritten development records, 40 template groups, 5 GroupKFold splits, and threshold `0.3631715288326614`. `blind_test.status=skipped`; it was not inspected. See [eval.md](../reports/eval.md) for computed metrics.
+
+```text
+backend\.venv\Scripts\python.exe scripts\audit_spec.py
+HUMAN TO VERIFY: SEBI investor guidance, SEBI intermediary search, SEBI Check, SEBI SCORES, National Cyber Crime Reporting Portal, Helpline 1930, Sanchar Saathi / Chakshu
+```
+
+`git diff --check` reported `git diff --check: clean`.
+
+## Latest scoring and hybrid-threshold validation
+
+Before the scoring fix:
+
+```text
+DATASET synthetic benign_count 440
+OPERATING_POINT_B_FALSE_POSITIVES 440
+LEVEL_COUNTS {'VERIFICATION REQUIRED': 440}
+FINDING_COMBINATION_COUNTS {'-': 418, 'R07': 22}
+
+DATASET handwritten benign_count 42
+OPERATING_POINT_B_FALSE_POSITIVES 42
+LEVEL_COUNTS {'VERIFICATION REQUIRED': 40, 'HIGH-RISK INDICATORS FOUND': 2}
+FINDING_COMBINATION_COUNTS {'-': 40, 'R01': 2}
+```
+
+After the scoring and lexicon negation fixes:
+
+```text
+DATASET synthetic benign_count 440
+OPERATING_POINT_B_FALSE_POSITIVES 0
+DATASET handwritten benign_count 42
+OPERATING_POINT_B_FALSE_POSITIVES 0
+```
+
+The hybrid threshold is `0.3631715288326614`, selected from synthetic grouped OOF probabilities. The hand-written set was not used to select it. No blind-test data was accessed.

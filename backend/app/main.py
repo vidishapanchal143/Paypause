@@ -14,6 +14,7 @@ from .engine.rules import TITLES, analyze
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("paypause")
+REPORTS_DIR = Path(__file__).resolve().parents[2] / "reports"
 
 
 def create_app(rate_limit: str | None = None) -> FastAPI:
@@ -83,14 +84,21 @@ def create_app(rate_limit: str | None = None) -> FastAPI:
 
     @application.get("/api/eval-report")
     async def eval_report():
-        report_path = Path(__file__).resolve().parents[2] / "reports" / "eval.json"
+        report_path = REPORTS_DIR / "eval.json"
         if not report_path.is_file():
-            return {
+            report: dict[str, object] = {
                 "status": "empty",
                 "message": "No evaluation report is present.",
             }
-        with report_path.open(encoding="utf-8") as report_file:
-            return json.load(report_file)
+        else:
+            with report_path.open(encoding="utf-8") as report_file:
+                report = json.load(report_file)
+        blind_path = REPORTS_DIR / "blind.json"
+        report["blind_report"] = None
+        if blind_path.is_file():
+            with blind_path.open(encoding="utf-8") as blind_file:
+                report["blind_report"] = json.load(blind_file)
+        return report
 
     return application
 

@@ -23,7 +23,7 @@ def test_critical_scam():
 
 def test_benign_without_obvious_indicators():
     body = client.post("/api/analyze", json={"message": "Please review your SIP statement in the official app."}).json()
-    assert body["overall_level"] == "VERIFICATION REQUIRED"
+    assert body["overall_level"] == "NO OBVIOUS INDICATORS FOUND"
     assert "not a safety verdict" in body["disclaimers"][1].lower()
 
 

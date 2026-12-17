@@ -87,6 +87,13 @@ def analyze(request, include_ml=True):
             findings.append(finding)
 
     for pattern, rule_id in CRITICAL_RE:
+        if rule_id == "R01":
+            match = re.search(pattern, text)
+            if match:
+                context = text[max(0, match.start() - 32):match.end() + 32]
+                negation = r"(?i)\b(?:no|not|never|without|avoid|disclaim|mat|maano)\b|(?:नहीं|मत|बिना|मना)"
+                if re.search(negation, context):
+                    continue
         add(rule_id, pattern, "critical", "message")
     credential_match = R14_REQUEST.search(text)
     if credential_match:
@@ -108,6 +115,16 @@ def analyze(request, include_ml=True):
         if rule_id == "R14":
             context = text[max(0, match.start() - 24):match.end()]
             negation = r"(?i)\b(?:never|don't|do not|avoid)\b|(?:^|[\s,;])(?:नहीं|मत|न|ना)(?=$|[\s,;.!?])"
+            if re.search(negation, context):
+                continue
+        if rule_id == "R07":
+            context = text[max(0, match.start() - 32):match.end() + 32]
+            negation = r"(?i)\b(?:no|not|never|without|avoid|fake|disclaimer|nahi|nahin)\b|(?:नहीं|मत|बिना|नही)"
+            if re.search(negation, context):
+                continue
+        if rule_id == "R01":
+            context = text[max(0, match.start() - 32):match.end() + 32]
+            negation = r"(?i)\b(?:no|not|never|without|avoid|fake|disclaimer|nahi|nahin|mat|maano)\b|(?:नहीं|मत|बिना|नही)"
             if re.search(negation, context):
                 continue
         add(rule_id, re.escape(match.group()), lexicon.severity, lexicon.chain_link)
@@ -193,8 +210,25 @@ def analyze(request, include_ml=True):
             )
         )
 
-    entities_exist = bool(entities or request.link or request.payment_details)
-    overall = overall_level(findings, mismatch, entities_exist)
+    check_entities = {
+        "sebi_number", "upi_id", "domain", "telegram_handle",
+        "phone", "ifsc", "crypto_wallet",
+    }
+    entities_exist = any(entity.type in check_entities for entity in entities)
+    offer_or_payment_context = bool(
+        findings
+        or entities_exist
+        or re.search(
+            r"(?i)\b(?:invest|investment|offer|profit|return|sip|mutual fund|stock|fund|upi|payment|pay|deposit|fee|join|telegram|whatsapp)\b",
+            text,
+        )
+    )
+    overall = overall_level(
+        findings,
+        mismatch,
+        entities_exist,
+        offer_or_payment_context,
+    )
     chain = build_chain(findings, bool(sebi), claimed, request, mismatch)
     return {
         "language": detect_language(text),

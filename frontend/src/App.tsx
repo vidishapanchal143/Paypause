@@ -6,10 +6,6 @@ import { Button } from "./components/ui/button";
 import { Card } from "./components/ui/card";
 import { Switch } from "./components/ui/switch";
 import { CheckPage } from "./pages/CheckPage";
-import { EvaluationPage } from "./pages/EvaluationPage";
-import { HowItWorksPage } from "./pages/HowItWorksPage";
-import { LimitsAndPrivacyPage } from "./pages/LimitsAndPrivacyPage";
-import { LostMoneyPage } from "./pages/LostMoneyPage";
 import "./i18n";
 import type { Language } from "./i18n/resources";
 
@@ -19,6 +15,10 @@ const MetricChart = lazy(() =>
 const ChainView = lazy(() =>
   import("./components/ChainView").then((module) => ({ default: module.ChainView })),
 );
+const EvaluationPage = lazy(() => import("./pages/EvaluationPage").then((module) => ({ default: module.EvaluationPage })));
+const HowItWorksPage = lazy(() => import("./pages/HowItWorksPage").then((module) => ({ default: module.HowItWorksPage })));
+const LimitsAndPrivacyPage = lazy(() => import("./pages/LimitsAndPrivacyPage").then((module) => ({ default: module.LimitsAndPrivacyPage })));
+const LostMoneyPage = lazy(() => import("./pages/LostMoneyPage").then((module) => ({ default: module.LostMoneyPage })));
 
 type Page = "check" | "how" | "eval" | "limits" | "lost";
 type ChainItem = { status: "WARNING SIGNS" | "USER-CHECK NEEDED" | "UNKNOWN" | "MISMATCH"; findings: string[] };
@@ -75,11 +75,13 @@ type EvalReport = {
     handwritten_used_for_rule_development: boolean;
   };
   operating_points?: Record<string, OperatingPoint>;
-  blind_test?: {
-    status: string;
-    message?: string;
-    record_count?: number;
-    operating_points?: Record<string, Record<string, EvalMetric>>;
+  blind_report?: {
+    record_count: number;
+    operating_points: Record<string, {
+      positive_definition: string;
+      overall: Record<string, EvalMetric>;
+      per_language: Record<string, Record<string, EvalMetric>>;
+    }>;
   };
   misclassified_benign?: Record<string, Record<string, Record<string, BenignFalsePositive[]>>>;
   misclassified_examples?: {
@@ -104,6 +106,9 @@ type EvalReport = {
   }>;
   hybrid_vs_rules?: Record<string, { result: string; hybrid_f1_delta_vs_rules: number }>;
 };
+
+const API_BASE_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
+const apiUrl = (path: string) => `${API_BASE_URL}${path}`;
 
 const samples = [
   { key: "sample0", message: "Your bank debit alert: Rs. 500 was spent. Review it in your official app. Never share your OTP." },
@@ -131,8 +136,8 @@ function MetricsTable({ systems, language }: { systems: Record<string, EvalMetri
 
 function localizedDataset(dataset: string, language: Language) {
   const names: Record<string, string> = language === "hi"
-    ? { synthetic_grouped_oof: "सिंथेटिक समूहित OOF", handwritten_seen_dev: "हस्तलिखित देखा गया विकास सेट" }
-    : { synthetic_grouped_oof: "Synthetic grouped OOF", handwritten_seen_dev: "Handwritten seen development set" };
+    ? { synthetic_grouped_oof: "स्वयं-लिखित सिंथेटिक समूहित OOF", handwritten_seen_dev: "हस्तलिखित देखा गया विकास सेट" }
+    : { synthetic_grouped_oof: "Synthetic / self-written grouped OOF", handwritten_seen_dev: "Handwritten / self-written seen development set" };
   return names[dataset] ?? dataset.replaceAll("_", " ");
 }
 
@@ -198,7 +203,7 @@ export default function App() {
   useEffect(() => {
     if (page !== "eval") return;
     let active = true;
-    fetch("/api/eval-report")
+    fetch(apiUrl("/api/eval-report"))
       .then((response) => {
         if (!response.ok) throw new Error("Evaluation report could not be loaded");
         return response.json();
@@ -211,7 +216,7 @@ export default function App() {
   useEffect(() => {
     if (page !== "how") return;
     let active = true;
-    fetch("/api/rules")
+    fetch(apiUrl("/api/rules"))
       .then((response) => {
         if (!response.ok) throw new Error("Rule catalogue could not be loaded");
         return response.json();
@@ -227,7 +232,7 @@ export default function App() {
     setResult(null);
     setChecked([]);
     try {
-      const response = await fetch("/api/analyze", {
+      const response = await fetch(apiUrl("/api/analyze"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message, link: link || null, recipient_name: recipient || null, payment_details: payment || null, claimed_identity: claimed || null }),
@@ -312,7 +317,7 @@ export default function App() {
       </header>
 
       <main>
-        {page === "how" && <HowItWorksPage><section className="hero">
+        {page === "how" && <Suspense fallback={null}><HowItWorksPage><section className="hero">
           <p className="eyebrow">{t("howEyebrow")}</p><h1>{t("howTitle")}</h1>
           <Card className="prose"><p>{t("howIntro")}</p>
             <ol className="steps">
@@ -339,17 +344,33 @@ export default function App() {
               }).map((rule) => <tr key={rule.id}><th>{rule.id}</th><td>{language === "hi" ? t(`title${rule.id}`) : rule.title}</td><td>{t(`severity${rule.severity[0].toUpperCase()}${rule.severity.slice(1)}`)}</td><td>{t(`chain${rule.chain_link[0].toUpperCase()}${rule.chain_link.slice(1)}`)}</td><td>{t("ruleAvailable")}</td></tr>)}</tbody>
             </table></div></>}
           </div>
-        </section></HowItWorksPage>}
+        </section></HowItWorksPage></Suspense>}
 
-        {page === "eval" && <EvaluationPage><section className="hero">
+        {page === "eval" && <Suspense fallback={null}><EvaluationPage><section className="hero">
           <p className="eyebrow">{t("evalEyebrow")}</p><h1>{t("evalTitle")}</h1>
           <div className="card prose">
             <p className="warning-note"><strong>{t("evalWarning")}</strong></p>
             {!evalReport && <p>{t("evalLoading")}</p>}
             {evalReport?.status === "empty" && <p>{t("evalEmpty")}</p>}
             {evalReport?.status === "error" && <p role="alert">{t("evalError")}</p>}
+            {evalReport && evalReport.status !== "error" && <section className="blind-report" aria-labelledby="blind-report-heading">
+              <h2 id="blind-report-heading">{t("blindStatus")}</h2>
+              {evalReport.blind_report ? <>
+                <p>{t("blindEvaluated")}: {evalReport.blind_report.record_count}</p>
+                {Object.entries(evalReport.blind_report.operating_points).map(([point, pointReport]) => <div key={point}>
+                  <h3>{point === "high_risk_only" ? t("operatingPointHigh") : t("operatingPointReview")}</h3>
+                  <p>{t("positiveDefinition")}: {pointReport.positive_definition}</p>
+                  <MetricsTable systems={pointReport.overall} language={language} />
+                  {Object.entries(pointReport.per_language).map(([blindLanguage, systems]) => <section key={blindLanguage}>
+                    <h4>{t("languageLabel")}: {blindLanguage}</h4>
+                    <MetricsTable systems={systems} language={language} />
+                  </section>)}
+                </div>)}
+              </> : <p>{t("blindNotRun")}</p>}
+            </section>}
             {evalReport?.operating_points && <>
               <h2>{t("datasetSize")}</h2>
+              <p>{t("evalDataLabel")}</p>
               <p>{evalReport.dataset_sizes?.synthetic} {t("syntheticRecords")} · {evalReport.dataset_sizes?.handwritten_seen_dev} {t("handwrittenRecords")}</p>
               <p><strong>{t("provenance")}:</strong> {evalReport.data_provenance ?? t("provenanceValue")}</p>
               <p><strong>{t("gitCommit")}:</strong> {evalReport.git_commit}</p>
@@ -360,18 +381,6 @@ export default function App() {
                 <p>{t("handwrittenUsed")}: {evalReport.training_data.handwritten_used_for_model_training_or_calibration ? (language === "hi" ? "हाँ" : "yes") : (language === "hi" ? "नहीं" : "no")}</p>
                 <p>{t("ruleDevelopment")}: {evalReport.training_data.handwritten_used_for_rule_development ? (language === "hi" ? "हाँ" : "yes") : (language === "hi" ? "नहीं" : "no")}</p>
               </div>}
-              <section className="blind-report" aria-labelledby="blind-report-heading">
-                <h2 id="blind-report-heading">{t("blindStatus")}</h2>
-                {evalReport.blind_test?.status === "not_provided" && <p>{t("blindAbsent")}</p>}
-                {evalReport.blind_test?.status === "evaluated" && <>
-                  <p>{t("blindEvaluated")}: {evalReport.blind_test.record_count}</p>
-                  {Object.entries(evalReport.blind_test.operating_points ?? {}).map(([point, systems]) => <div key={point}>
-                    <h3>{point === "high_risk_only" ? t("operatingPointHigh") : t("operatingPointReview")}</h3>
-                    <MetricsTable systems={systems} language={language} />
-                  </div>)}
-                </>}
-                {evalReport.blind_test && !["not_provided", "evaluated"].includes(evalReport.blind_test.status) && <p>{evalReport.blind_test.status}</p>}
-              </section>
               {Object.entries(evalReport.operating_points).map(([point, pointMetrics]) => (
                 <section className="evaluation-point" key={point}>
                   <h2>{point === "high_risk_only" ? t("operatingPointHigh") : t("operatingPointReview")}</h2>
@@ -380,6 +389,7 @@ export default function App() {
                     const systems = pointMetrics[dataset];
                     return <section key={dataset} className="dataset-metrics">
                       <h3>{localizedDataset(dataset, language)}</h3>
+                      <p>{t("evalDataLabel")}</p>
                       <Suspense fallback={null}>
                         <MetricChart
                           systems={systems}
@@ -417,24 +427,24 @@ export default function App() {
               </section>}
             </>}
           </div>
-        </section></EvaluationPage>}
+        </section></EvaluationPage></Suspense>}
 
-        {page === "limits" && <LimitsAndPrivacyPage><section className="hero">
+        {page === "limits" && <Suspense fallback={null}><LimitsAndPrivacyPage><section className="hero">
           <p className="eyebrow">{t("limitsEyebrow")}</p><h1>{t("limitsTitle")}</h1>
           <Card className="prose">
             <h2>{t("limitsEyebrow")}</h2><p>{t("limitRole")}</p><p>{t("limitScores")}</p><p>{t("limitModel")}</p>
             <h2>{t("privacyTitle")}</h2><p>{t("privacyBody")}</p><p>{t("privacyAdvice")}</p>
           </Card>
-        </section></LimitsAndPrivacyPage>}
+        </section></LimitsAndPrivacyPage></Suspense>}
 
-        {page === "lost" && <LostMoneyPage><section className="hero">
+        {page === "lost" && <Suspense fallback={null}><LostMoneyPage><section className="hero">
           <p className="eyebrow">{t("lostEyebrow")}</p><h1>{t("lostTitle")}</h1>
           <div className="card prose"><p>{t("lostIntro")}</p>
             <ol className="steps"><li>{t("lostStep1")}</li><li>{t("lostStep2")}</li><li>{t("lostStep3")}</li><li>{t("lostStep4")}</li></ol>
             <p><a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">{t("cyberPortal")}</a> <span className="muted">— {t("linkVerificationStatus")}</span></p>
             <p className="warning-note">{t("lostCaution")}</p>
           </div>
-        </section></LostMoneyPage>}
+        </section></LostMoneyPage></Suspense>}
 
         {page === "check" && <CheckPage>
           <section className="hero">

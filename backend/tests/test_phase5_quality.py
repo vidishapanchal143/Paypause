@@ -102,6 +102,20 @@ def test_benign_bank_alert_with_otp_warning_is_not_high_risk():
 @pytest.mark.parametrize(
     "message",
     [
+        "Your bank debit alert shows Rs. 500; review it in the bank app.",
+        "Never share your OTP or PIN with anyone, including a caller.",
+        "Your monthly SIP reminder is due; use the fund house portal you already use.",
+    ],
+)
+def test_benign_context_without_offer_or_entity_reaches_no_obvious(message):
+    result = analyze(AnalyzeRequest(message=message))
+    assert result["overall_level"] == "NO OBVIOUS INDICATORS FOUND"
+    assert result["chain"]["payment"]["status"] == "UNKNOWN"
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
         "Never share your OTP with anyone.",
         "Do not share your password with anyone.",
         "कृपया अपना OTP किसी को न बताएं।",
@@ -194,10 +208,10 @@ def test_normalization_removes_controls_and_folds_devanagari_digits(character):
 SCORING_CASES = [
     ("Guaranteed 100% profit. Pay via UPI.", "HIGH-RISK INDICATORS FOUND"),
     ("10% daily return; send payment now.", "HIGH-RISK INDICATORS FOUND"),
-    ("A public annual report is available.", "VERIFICATION REQUIRED"),
+    ("A public annual report is available.", "NO OBVIOUS INDICATORS FOUND"),
     ("", "validation_error"),
     ("Read market news at https://example.com.", "VERIFICATION REQUIRED"),
-    ("A variable-rate savings product has no payment request.", "VERIFICATION REQUIRED"),
+    ("A variable-rate savings product has no payment request.", "NO OBVIOUS INDICATORS FOUND"),
 ]
 
 
@@ -321,6 +335,13 @@ def test_security_headers_are_present_on_api_responses():
     assert response.headers["referrer-policy"] == "no-referrer"
 
 
+def test_backend_container_runs_non_root_with_healthcheck():
+    dockerfile = (ROOT / "backend" / "Dockerfile").read_text(encoding="utf-8")
+    assert "USER appuser" in dockerfile
+    assert "HEALTHCHECK" in dockerfile
+    assert "/api/health" in dockerfile
+
+
 def test_cors_allow_list_is_read_from_environment(monkeypatch):
     monkeypatch.setenv("PAYPAUSE_CORS_ORIGINS", "https://ui.example")
     test_client = TestClient(create_app(rate_limit="20/minute"))
@@ -383,6 +404,25 @@ def test_api_serves_generated_evaluation_report_or_empty_state():
         }
 
 
+def test_eval_api_reads_optional_blind_aggregate_report(tmp_path, monkeypatch):
+    from app import main
+
+    monkeypatch.setattr(main, "REPORTS_DIR", tmp_path)
+    (tmp_path / "eval.json").write_text(
+        json.dumps({"status": "empty"}),
+        encoding="utf-8",
+    )
+    (tmp_path / "blind.json").write_text(
+        json.dumps({"record_count": 4, "operating_points": {}}),
+        encoding="utf-8",
+    )
+    report = TestClient(main.create_app()).get("/api/eval-report").json()
+    assert report["blind_report"]["record_count"] == 4
+    (tmp_path / "blind.json").unlink()
+    report = TestClient(main.create_app()).get("/api/eval-report").json()
+    assert report["blind_report"] is None
+
+
 def test_api_rejects_overlong_message():
     response = client.post("/api/analyze", json={"message": "x" * 5001})
     assert response.status_code == 422
@@ -423,6 +463,97 @@ def test_evaluation_operating_points_separate_high_risk_from_review():
     assert positive_at("HIGH-RISK INDICATORS FOUND", "high_risk_or_verification_required")
 
 
+def test_hybrid_threshold_is_selected_only_from_synthetic_oof():
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from scripts.evaluate import choose_hybrid_threshold
+
+    rows = [
+        {"label": "benign"},
+        {"label": "benign"},
+        {"label": "scam"},
+        {"label": "scam"},
+    ]
+    threshold = choose_hybrid_threshold(rows, [0.1, 0.2, 0.8, 0.9])
+    assert 0.0 <= threshold <= 1.0
+
+
+def test_hybrid_runtime_threshold_requires_valid_generated_file(tmp_path, monkeypatch):
+    from app.engine import ml
+
+    threshold_file = tmp_path / "hybrid_threshold.json"
+    monkeypatch.setattr(ml, "THRESHOLD_PATH", threshold_file)
+    with pytest.raises(FileNotFoundError, match="Hybrid threshold file is missing"):
+        ml._load_hybrid_threshold()
+
+    threshold_file.write_text('{"threshold": 0.42}', encoding="utf-8")
+    assert ml._load_hybrid_threshold() == 0.42
+
+    threshold_file.write_text('{"threshold": 1.5}', encoding="utf-8")
+    with pytest.raises(ValueError, match="between 0 and 1"):
+        ml._load_hybrid_threshold()
+
+
+def test_evaluator_skip_does_not_inspect_blind_test_path(monkeypatch):
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from scripts import evaluate as evaluation
+
+    class BlindPathMustNotBeInspected:
+        def is_dir(self):
+            raise AssertionError("blind-test path was inspected")
+
+    monkeypatch.setattr(evaluation, "BLIND_TEST_DIR", BlindPathMustNotBeInspected())
+    assert evaluation.blind_test_report(enabled=False) == {
+        "status": "skipped",
+        "message": "blind test: not checked; use the human-run blind evaluator",
+    }
+
+
+def test_blind_csv_evaluator_uses_temp_csv_and_saves_aggregates_only(tmp_path, monkeypatch):
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from scripts import blind_eval
+
+    private_marker = "SYNTHETIC-PRIVATE-MESSAGE-MUST-NOT-BE-SAVED"
+    csv_path = tmp_path / "synthetic.csv"
+    csv_path.write_text(
+        "text,label,language\n"
+        f'"{private_marker}",scam,en\n'
+        '"An ordinary synthetic bank notice",benign,hi\n',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(blind_eval, "HYBRID_THRESHOLD_PATH", tmp_path / "threshold.json")
+    (tmp_path / "threshold.json").write_text('{"threshold": 0.4}', encoding="utf-8")
+    monkeypatch.setattr(
+        blind_eval,
+        "fitted_model_probabilities",
+        lambda rows: [0.9 if row["label"] == "scam" else 0.1 for row in rows],
+    )
+    rows = blind_eval.load_csv_files([csv_path])
+    report, errors = blind_eval.evaluate_rows(rows)
+    output_path = tmp_path / "reports" / "blind.json"
+    blind_eval.write_report(report, output_path)
+    saved_report = output_path.read_text(encoding="utf-8")
+    assert report["record_count"] == 2
+    assert report["class_counts_by_language"] == {
+        "en": {"scam": 1},
+        "hi": {"benign": 1},
+    }
+    assert set(report["operating_points"]) == {
+        "high_risk_only",
+        "high_risk_or_verification_required",
+    }
+    assert set(report["operating_points"]["high_risk_only"]["overall"]) == {
+        "rules_only", "ml_only", "hybrid",
+    }
+    assert set(report["operating_points"]["high_risk_only"]["per_language"]) == {
+        "en", "hi",
+    }
+    assert private_marker not in saved_report
+    assert private_marker in [error["text"] for error in errors]
+
+
 def test_blind_report_helper_returns_aggregate_metrics_without_message_text():
     import json
     import sys
@@ -447,16 +578,19 @@ def test_blind_report_helper_returns_aggregate_metrics_without_message_text():
     assert '"text"' not in serialized
 
 
-def test_absent_blind_test_path_is_reported_without_reading_files(tmp_path, monkeypatch):
+def test_regular_evaluator_refuses_to_open_blind_test_path(monkeypatch):
     import sys
     sys.path.insert(0, str(ROOT))
     import scripts.evaluate as evaluation
 
-    monkeypatch.setattr(evaluation, "BLIND_TEST_DIR", tmp_path / "not-present")
-    assert evaluation.blind_test_report() == {
-        "status": "not_provided",
-        "message": "blind test: not provided",
-    }
+    class BlindPathMustNotBeInspected:
+        def is_dir(self):
+            raise AssertionError("regular evaluator inspected blind-test path")
+
+    monkeypatch.setattr(evaluation, "BLIND_TEST_DIR", BlindPathMustNotBeInspected())
+    with pytest.raises(RuntimeError, match="human running scripts/blind_eval.py"):
+        evaluation.blind_test_report()
+    assert evaluation.blind_test_report(enabled=False)["status"] == "skipped"
 
 
 def test_api_outputs_and_ui_docs_do_not_contain_forbidden_verdict_terms():

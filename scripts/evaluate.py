@@ -1,5 +1,6 @@
 """Evaluate rules and calibrated models without training on development or blind data."""
 
+import argparse
 import json
 import subprocess
 import sys
@@ -38,6 +39,7 @@ OPERATING_POINTS = {
 }
 ML_HIGH_THRESHOLD = 0.5
 ML_REVIEW_THRESHOLD = 0.25
+HYBRID_THRESHOLD_PATH = ROOT / "ml" / "hybrid_threshold.json"
 
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -124,6 +126,31 @@ def fitted_model_probabilities(rows: list[dict[str, Any]]) -> list[float]:
     return scam_probabilities(model, [row["text"] for row in rows])
 
 
+def choose_hybrid_threshold(
+    rows: list[dict[str, Any]], probabilities: list[float]
+) -> float:
+    candidates = sorted({
+        float(value)
+        for value in probabilities
+        if 0.0 <= value <= 1.0
+    })
+    if not candidates:
+        return ML_REVIEW_THRESHOLD
+    best_threshold = ML_REVIEW_THRESHOLD
+    best_f1 = -1.0
+    actual = [row["label"] for row in rows]
+    for threshold in candidates:
+        predicted = [
+            POSITIVE_LABEL if probability >= threshold else "benign"
+            for probability in probabilities
+        ]
+        metrics = metric_summary(actual, predicted)
+        if metrics["f1"] > best_f1:
+            best_f1 = float(metrics["f1"])
+            best_threshold = threshold
+    return best_threshold
+
+
 def rule_levels(rows: list[dict[str, Any]]) -> list[str]:
     return [
         str(analyze(AnalyzeRequest(message=row["text"]), include_ml=False)["overall_level"])
@@ -132,7 +159,9 @@ def rule_levels(rows: list[dict[str, Any]]) -> list[str]:
 
 
 def system_levels(
-    rows: list[dict[str, Any]], ml_probabilities: list[float]
+    rows: list[dict[str, Any]],
+    ml_probabilities: list[float],
+    hybrid_threshold: float = ML_REVIEW_THRESHOLD,
 ) -> dict[str, list[str]]:
     rules = rule_levels(rows)
     ml = [
@@ -148,7 +177,7 @@ def system_levels(
         if rule_level == "HIGH-RISK INDICATORS FOUND"
         else "VERIFICATION REQUIRED"
         if rule_level == "VERIFICATION REQUIRED"
-        or probability >= ML_REVIEW_THRESHOLD
+        or probability >= hybrid_threshold
         else "NO OBVIOUS INDICATORS FOUND"
         for rule_level, probability in zip(rules, ml_probabilities, strict=True)
     ]
@@ -315,24 +344,15 @@ def aggregate_blind_metrics(
     }
 
 
-def blind_test_report() -> dict[str, Any]:
-    if not BLIND_TEST_DIR.is_dir():
-        return {"status": "not_provided", "message": "blind test: not provided"}
-
-    files = sorted(BLIND_TEST_DIR.glob("*.jsonl"))
-    rows = [row for path in files for row in load_jsonl(path)]
-    if not rows:
-        return {"status": "provided_without_records"}
-    if any(
-        not isinstance(row.get("text"), str) or row.get("label") not in LABELS
-        for row in rows
-    ):
-        raise ValueError("Blind-test JSONL rows require text and a benign/scam label")
-    probabilities = fitted_model_probabilities(rows)
-    return {
-        "status": "evaluated",
-        **aggregate_blind_metrics(rows, probabilities),
-    }
+def blind_test_report(enabled: bool = True) -> dict[str, Any]:
+    if not enabled:
+        return {
+            "status": "skipped",
+            "message": "blind test: not checked; use the human-run blind evaluator",
+        }
+    raise RuntimeError(
+        "Blind data is evaluated only by a human running scripts/blind_eval.py"
+    )
 
 
 def evaluate() -> dict[str, Any]:
@@ -343,14 +363,27 @@ def evaluate() -> dict[str, Any]:
     if any(row.get("source") != "handwritten-synthetic" for row in handwritten):
         raise ValueError("Handwritten development records must be marked handwritten-synthetic")
 
+    synthetic_probabilities = grouped_oof_probabilities(synthetic)
+    handwritten_probabilities = fitted_model_probabilities(handwritten)
+    hybrid_threshold = choose_hybrid_threshold(synthetic, synthetic_probabilities)
+    HYBRID_THRESHOLD_PATH.parent.mkdir(parents=True, exist_ok=True)
+    HYBRID_THRESHOLD_PATH.write_text(
+        json.dumps({
+            "threshold": hybrid_threshold,
+            "selection_data": "synthetic_grouped_oof",
+            "selection_method": "maximum binary scam F1",
+        }, indent=2),
+        encoding="utf-8",
+    )
+
     datasets = {
         "synthetic_grouped_oof": (
             synthetic,
-            system_levels(synthetic, grouped_oof_probabilities(synthetic)),
+            system_levels(synthetic, synthetic_probabilities, hybrid_threshold),
         ),
         "handwritten_seen_dev": (
             handwritten,
-            system_levels(handwritten, fitted_model_probabilities(handwritten)),
+            system_levels(handwritten, handwritten_probabilities, hybrid_threshold),
         ),
     }
     operating_points, misclassified_benign = operating_point_reports(datasets)
@@ -396,6 +429,8 @@ def evaluate() -> dict[str, Any]:
             "handwritten_used_for_model_training_or_calibration": False,
             "handwritten_seen_dev": True,
             "handwritten_used_for_rule_development": True,
+            "hybrid_ml_threshold": hybrid_threshold,
+            "hybrid_ml_threshold_selection": "maximum binary scam F1 on synthetic grouped OOF probabilities",
         },
         "dataset_sizes": {
             "synthetic": len(synthetic),
@@ -427,7 +462,7 @@ def evaluate() -> dict[str, Any]:
             "ml_verification_probability": ML_REVIEW_THRESHOLD,
             "note": "Fixed diagnostic thresholds; not selected using the handwritten development set.",
         },
-        "blind_test": blind_test_report(),
+        "blind_test": blind_test_report(enabled=False),
         "runtime_versions": {"scikit_learn": sklearn_version},
         "warning": "Measured on synthetic/hand-written data, not real-world performance.",
     }
@@ -448,7 +483,7 @@ def evaluate() -> dict[str, Any]:
         f"- Dataset sizes: {len(synthetic)} synthetic, {len(handwritten)} seen handwritten development records",
         f"- Distinct synthetic template groups: {template_groups}",
         f"- GroupKFold splits: {training_splits}",
-        f"- {report['blind_test']['message'] if report['blind_test']['status'] == 'not_provided' else 'Blind-test status: ' + report['blind_test']['status']}",
+        f"- {report['blind_test'].get('message') or 'Blind-test status: ' + report['blind_test']['status']}",
         "",
         "## Operating-point metrics",
         "",
@@ -493,5 +528,12 @@ def evaluate() -> dict[str, Any]:
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--skip-blind-test",
+        action="store_true",
+        help="Accepted for compatibility; the regular evaluator never reads blind data",
+    )
+    parser.parse_args()
     result = evaluate()
     print(json.dumps(result["operating_points"], indent=2, ensure_ascii=False))
