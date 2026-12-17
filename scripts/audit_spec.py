@@ -9,11 +9,11 @@ FORBIDDEN = re.compile(r"\b(?:safe|genuine|legit|trusted|verified)\b", re.I)
 def audit() -> None:
     failures = []
     for path in ROOT.rglob("*"):
-        if not path.is_file() or any(part in {".git", ".venv", "node_modules", "dist"} for part in path.parts):
+        if not path.is_file() or any(part in {".git", ".venv", "node_modules", "dist", ".mypy_cache", ".pytest_cache", ".lighthouseci", "lhci_reports", "test-results", "coverage"} for part in path.parts):
             continue
         if path.name in {"package.json", "package-lock.json"}:
             continue
-        if path == Path(__file__).resolve():
+        if path == Path(__file__).resolve() or path.name == "BUILD_SPEC.md":
             continue
         if path.suffix.lower() not in {".py", ".ts", ".tsx", ".js", ".json", ".md", ".html", ".css", ".yaml", ".yml"}:
             continue

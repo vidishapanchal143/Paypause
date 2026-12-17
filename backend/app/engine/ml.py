@@ -1,7 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-import joblib
+import joblib  # type: ignore[import-untyped]
 
 
 MODEL_PATH = Path(__file__).resolve().parents[3] / "ml" / "pattern_model.joblib"
