@@ -2,36 +2,1265 @@
 
 **Measured on synthetic/hand-written data, not real-world performance.**
 
-- Run date: 2026-12-16T10:12:48.144253+00:00
-- Git commit: unavailable
-- Dataset sizes: 900 synthetic, 80 hand-written synthetic
-- Handwritten set used for training or tuning: no
+- Run date: 2026-12-16T14:20:57.249530+00:00
+- Git commit: fbbb649e35feeb4cf23da42aa4c31332cf5baa66
+- Data provenance: synthetic training data; handwritten-synthetic seen development set; no real-world samples
+- Dataset sizes: 900 synthetic, 80 seen handwritten development records
+- Distinct synthetic template groups: 40
+- GroupKFold splits: 5
+- blind test: not provided
 
-## Metrics
+## Operating-point metrics
+
+### High Risk Only
+
+Positive = HIGH-RISK INDICATORS FOUND.
 
 | Dataset | System | Precision | Recall | F1 | False-positive rate |
 |---|---|---:|---:|---:|---:|
-| synthetic_grouped_oof | rules_only | 0.8201 | 0.5741 | 0.6754 | 0.1889 |
-| synthetic_grouped_oof | ml_only | 1.0000 | 0.9148 | 0.9555 | 0.0000 |
-| synthetic_grouped_oof | hybrid | 0.8882 | 1.0000 | 0.9408 | 0.1889 |
-| handwritten_external | rules_only | 0.6667 | 0.2632 | 0.3774 | 0.1190 |
-| handwritten_external | ml_only | 0.9091 | 0.5263 | 0.6667 | 0.0476 |
-| handwritten_external | hybrid | 0.7500 | 0.5526 | 0.6364 | 0.1667 |
+| synthetic_grouped_oof | rules_only | 1.0000 | 0.3000 | 0.4615 | 0.0000 |
+| synthetic_grouped_oof | ml_only | 0.8869 | 0.7500 | 0.8127 | 0.1000 |
+| synthetic_grouped_oof | hybrid | 1.0000 | 0.3000 | 0.4615 | 0.0000 |
+| handwritten_seen_dev | rules_only | 0.8947 | 0.4474 | 0.5965 | 0.0476 |
+| handwritten_seen_dev | ml_only | 0.8571 | 0.9474 | 0.9000 | 0.1429 |
+| handwritten_seen_dev | hybrid | 0.8947 | 0.4474 | 0.5965 | 0.0476 |
+### High Risk Or Verification Required
 
-## Hybrid versus rules-only
+Positive = HIGH-RISK INDICATORS FOUND or VERIFICATION REQUIRED.
 
-- synthetic_grouped_oof: hybrid is better than rules-only by an F1 delta of 0.2654.
-- handwritten_external: hybrid is better than rules-only by an F1 delta of 0.2590.
+| Dataset | System | Precision | Recall | F1 | False-positive rate |
+|---|---|---:|---:|---:|---:|
+| synthetic_grouped_oof | rules_only | 0.5111 | 1.0000 | 0.6765 | 1.0000 |
+| synthetic_grouped_oof | ml_only | 0.7017 | 0.9000 | 0.7886 | 0.4000 |
+| synthetic_grouped_oof | hybrid | 0.5111 | 1.0000 | 0.6765 | 1.0000 |
+| handwritten_seen_dev | rules_only | 0.4750 | 1.0000 | 0.6441 | 1.0000 |
+| handwritten_seen_dev | ml_only | 0.7400 | 0.9737 | 0.8409 | 0.3095 |
+| handwritten_seen_dev | hybrid | 0.4750 | 1.0000 | 0.6441 | 1.0000 |
 
-## Confusion matrices
+## Misclassified benign messages
 
-- synthetic_grouped_oof / rules_only: `{"labels": ["benign", "scam"], "true_negative": 292, "false_positive": 68, "false_negative": 230, "true_positive": 310}`
-- synthetic_grouped_oof / ml_only: `{"labels": ["benign", "scam"], "true_negative": 360, "false_positive": 0, "false_negative": 46, "true_positive": 494}`
-- synthetic_grouped_oof / hybrid: `{"labels": ["benign", "scam"], "true_negative": 292, "false_positive": 68, "false_negative": 0, "true_positive": 540}`
-- handwritten_external / rules_only: `{"labels": ["benign", "scam"], "true_negative": 37, "false_positive": 5, "false_negative": 28, "true_positive": 10}`
-- handwritten_external / ml_only: `{"labels": ["benign", "scam"], "true_negative": 40, "false_positive": 2, "false_negative": 18, "true_positive": 20}`
-- handwritten_external / hybrid: `{"labels": ["benign", "scam"], "true_negative": 35, "false_positive": 7, "false_negative": 17, "true_positive": 21}`
+### High Risk Only
+- synthetic_grouped_oof / rules_only: 0
+- synthetic_grouped_oof / ml_only: 44
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - Never share your OTP or PIN with anyone, including a caller.
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+- synthetic_grouped_oof / hybrid: 0
+- handwritten_seen_dev / rules_only: 2
+  - An adviser disclosed a possible conflict of interest and said there are no assured returns.
+  - Practice note: investment mein risk hai, guaranteed profit ka claim mat maano.
+- handwritten_seen_dev / ml_only: 6
+  - Today's newspaper reports that the index moved lower. This forward contains no investment offer.
+  - This is a fictional example of a loss disclosure: capital is at risk and past results are not predictive.
+  - बैंक का ओटीपी संदेश आया है। मैं कोड साझा नहीं करूंगा और किसी ने ऐसा करने को नहीं कहा।
+  - बैंक सेवा रखरखाव के कारण कुछ समय बंद रहेगी। यह सूचना पैसा जमा करने को नहीं कहती।
+  - Broker statement available hai; address type karke login karo, random link par nahi.
+  - Practice note: investment mein risk hai, guaranteed profit ka claim mat maano.
+- handwritten_seen_dev / hybrid: 2
+  - An adviser disclosed a possible conflict of interest and said there are no assured returns.
+  - Practice note: investment mein risk hai, guaranteed profit ka claim mat maano.
+### High Risk Or Verification Required
+- synthetic_grouped_oof / rules_only: 440
+  - Your bank debit alert shows 2500; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 2500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 5000; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 2500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 1200 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 5000; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 2500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 5000; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 2500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 1200 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 2500; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 5000; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 2500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 1200; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 1200 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 2500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 5000; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 1200 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 1200; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 2500; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 1200 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 1200 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 1200; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 2500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 2500; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 2500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 5000; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 1200 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 5000 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 500; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 2500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 5000 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 5000; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 1200 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 1200; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 2500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 1200; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 1200; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 1200 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 5000; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 1200 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 1200 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 5000; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 5000; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 1200 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 1200 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 2500; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 2500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+- synthetic_grouped_oof / ml_only: 176
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 2500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 2500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 2500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 2500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 1200 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 1200 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 1200 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 2500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 1200 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 1200 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - आपके बैंक खाते से 2500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+- synthetic_grouped_oof / hybrid: 440
+  - Your bank debit alert shows 2500; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 2500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 5000; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 2500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 1200 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 5000; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 2500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 5000; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 2500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 1200 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 2500; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 5000; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 2500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 1200; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 1200 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 2500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 5000; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 1200 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 1200; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 2500; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 1200 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 1200 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 1200; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 2500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 2500; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 2500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 5000; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 1200 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 5000 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 500; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 2500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 5000 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 5000; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 1200 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 1200; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 2500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 1200; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 1200; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 1200 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 5000; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 1200 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 1200 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 5000; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 5000 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 5000; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 1200 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 1200 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+  - Your bank debit alert shows 2500; review the transaction in the bank app.
+  - Never share your OTP or PIN with anyone, including a caller.
+  - Your monthly SIP reminder is due; use the fund house portal you already use.
+  - Returns vary and you may lose money; read the public scheme documents.
+  - A colleague forwarded a public market article for discussion, not a trade tip.
+  - The adviser disclosure lists fees and risks; compare it before deciding.
+  - Friends discussed a listed company but made no promise or payment request.
+  - आपके बैंक खाते से 2500 का डेबिट हुआ। विवरण बैंक ऐप में देखें।
+  - अपना OTP या PIN किसी को न बताएं; बैंक भी यह जानकारी नहीं माँगता।
+  - आपकी मासिक SIP की तारीख है। अपने फंड हाउस के पोर्टल पर विवरण देखें।
+  - रिटर्न बदल सकते हैं और नुकसान संभव है; योजना के दस्तावेज़ पढ़ें।
+  - मित्र ने बाज़ार की सार्वजनिक खबर चर्चा के लिए भेजी है, कोई टिप नहीं।
+  - सलाहकार के दस्तावेज़ में शुल्क और जोखिम बताए गए हैं; पहले पढ़ें।
+  - Bank debit alert 500 ka hai, details apne bank app mein dekho.
+  - OTP kisi ko mat batana; bank caller bhi tumse code nahi maangega.
+  - Monthly SIP reminder hai, apne fund house portal se details check karo.
+  - Returns market par depend hain aur loss ho sakta hai, document padh lena.
+  - Friend ne public market news bheji hai, koi sure-shot tip nahi.
+  - Adviser ke disclosure mein fees aur risk likhe hain, pehle padh lo.
+  - Group mein stocks par discussion hai, koi payment ya return promise nahi.
+- handwritten_seen_dev / rules_only: 42
+  - Your bank debit alert is for a transaction you initiated. Open the bank app directly to review it.
+  - Our mutual fund adviser explains that returns vary and investments can lose value. Read the scheme documents.
+  - Reminder: your monthly SIP is due tomorrow. Manage the mandate from your usual fund platform.
+  - A friend sent a news article about a company. We are discussing it, not asking anyone to invest.
+  - Never share an OTP with callers. This bank notice is only a reminder; it asks you to do nothing.
+  - The broker's monthly statement is ready. Sign in by typing the broker's address yourself.
+  - Today's newspaper reports that the index moved lower. This forward contains no investment offer.
+  - An adviser disclosed a possible conflict of interest and said there are no assured returns.
+  - Your KYC status can be reviewed from the official fund-house app. Do not send documents in chat.
+  - We are classmates comparing public company reports; nobody is collecting money or promising gains.
+  - This is a fictional example of a loss disclosure: capital is at risk and past results are not predictive.
+  - I received an OTP after logging in. I will not forward it; the alert does not request my code.
+  - The bank's scheduled maintenance notice says card services may pause for an hour. No payment is requested.
+  - Please compare the published expense ratios before choosing a mutual fund. This is not a recommendation.
+  - Message about परिपक्वता: आपकी बैंक जमा राशि की रसीद ऐप में उपलब्ध है।
+  - यह केवल काल्पनिक अभ्यास है; निवेश में जोखिम है और लाभ की कोई निश्चितता नहीं।
+  - आपकी एसआईपी किस्त कल कटेगी। विवरण अपनी नियमित म्यूचुअल फंड सेवा में देखें।
+  - मित्र ने शेयर बाजार की खबर भेजी है; यह केवल चर्चा है, निवेश का प्रस्ताव नहीं।
+  - ओटीपी किसी को न बताएं। यह बैंक चेतावनी केवल सावधानी के लिए है।
+  - सलाहकार ने कहा कि पिछला प्रदर्शन भविष्य के रिटर्न की गारंटी नहीं देता।
+  - आपका बैंक स्टेटमेंट तैयार है; इसे देखने के लिए बैंक की आधिकारिक ऐप खोलें।
+  - हम दोस्त केवल कंपनी की सार्वजनिक रिपोर्ट पढ़ रहे हैं, किसी से पैसा नहीं मांग रहे।
+  - केवाईसी जानकारी केवल अपने फंड हाउस के परिचित पोर्टल पर जांचें।
+  - बाजार समाचार में आज गिरावट बताई गई है; संदेश में कोई भुगतान निर्देश नहीं है।
+  - बैंक का ओटीपी संदेश आया है। मैं कोड साझा नहीं करूंगा और किसी ने ऐसा करने को नहीं कहा।
+  - योजना के दस्तावेज पढ़ें; पूंजी में नुकसान संभव है और यह व्यक्तिगत सलाह नहीं है।
+  - बैंक सेवा रखरखाव के कारण कुछ समय बंद रहेगी। यह सूचना पैसा जमा करने को नहीं कहती।
+  - म्यूचुअल फंड की लागत और जोखिम देखकर ही निर्णय लें; यह केवल शैक्षिक संदेश है।
+  - Aaj bank ka transaction alert aaya; detail dekhne ke liye main khud official app kholunga.
+  - Hamare adviser ne clearly bola hai ki returns fixed nahi hote aur loss bhi ho sakta hai.
+  - SIP reminder mila hai, mandate status apne regular fund account mein check kar lena.
+  - Dost ne market news forward ki; bas discussion hai, koi scheme ya payment request nahi.
+  - OTP kisi ko share mat karna. Ye bank ka normal alert hai, reply karne ki zaroorat nahi.
+  - Broker statement available hai; address type karke login karo, random link par nahi.
+  - News mein index down hai. Forward ko tip samajhkar trade mat lena.
+  - Adviser ne conflict disclose kiya aur bola past returns future promise nahi karte.
+  - KYC status regular app mein check karna; documents chat par bhejne ki zaroorat nahi.
+  - Hum friends public reports compare kar rahe, kisi ka paisa collect nahi ho raha.
+  - Practice note: investment mein risk hai, guaranteed profit ka claim mat maano.
+  - OTP receive hua par main forward nahi karunga; alert mein code maanga bhi nahi gaya.
+  - Bank maintenance notice hai, thodi der service unavailable hogi; paise bhejne ki baat nahi.
+  - Fund choose karne se pehle expense ratio aur risk dekhna, ye education ke liye hai.
+- handwritten_seen_dev / ml_only: 13
+  - The broker's monthly statement is ready. Sign in by typing the broker's address yourself.
+  - Today's newspaper reports that the index moved lower. This forward contains no investment offer.
+  - This is a fictional example of a loss disclosure: capital is at risk and past results are not predictive.
+  - Message about परिपक्वता: आपकी बैंक जमा राशि की रसीद ऐप में उपलब्ध है।
+  - यह केवल काल्पनिक अभ्यास है; निवेश में जोखिम है और लाभ की कोई निश्चितता नहीं।
+  - आपका बैंक स्टेटमेंट तैयार है; इसे देखने के लिए बैंक की आधिकारिक ऐप खोलें।
+  - बैंक का ओटीपी संदेश आया है। मैं कोड साझा नहीं करूंगा और किसी ने ऐसा करने को नहीं कहा।
+  - बैंक सेवा रखरखाव के कारण कुछ समय बंद रहेगी। यह सूचना पैसा जमा करने को नहीं कहती।
+  - Aaj bank ka transaction alert aaya; detail dekhne ke liye main khud official app kholunga.
+  - Broker statement available hai; address type karke login karo, random link par nahi.
+  - News mein index down hai. Forward ko tip samajhkar trade mat lena.
+  - Practice note: investment mein risk hai, guaranteed profit ka claim mat maano.
+  - Fund choose karne se pehle expense ratio aur risk dekhna, ye education ke liye hai.
+- handwritten_seen_dev / hybrid: 42
+  - Your bank debit alert is for a transaction you initiated. Open the bank app directly to review it.
+  - Our mutual fund adviser explains that returns vary and investments can lose value. Read the scheme documents.
+  - Reminder: your monthly SIP is due tomorrow. Manage the mandate from your usual fund platform.
+  - A friend sent a news article about a company. We are discussing it, not asking anyone to invest.
+  - Never share an OTP with callers. This bank notice is only a reminder; it asks you to do nothing.
+  - The broker's monthly statement is ready. Sign in by typing the broker's address yourself.
+  - Today's newspaper reports that the index moved lower. This forward contains no investment offer.
+  - An adviser disclosed a possible conflict of interest and said there are no assured returns.
+  - Your KYC status can be reviewed from the official fund-house app. Do not send documents in chat.
+  - We are classmates comparing public company reports; nobody is collecting money or promising gains.
+  - This is a fictional example of a loss disclosure: capital is at risk and past results are not predictive.
+  - I received an OTP after logging in. I will not forward it; the alert does not request my code.
+  - The bank's scheduled maintenance notice says card services may pause for an hour. No payment is requested.
+  - Please compare the published expense ratios before choosing a mutual fund. This is not a recommendation.
+  - Message about परिपक्वता: आपकी बैंक जमा राशि की रसीद ऐप में उपलब्ध है।
+  - यह केवल काल्पनिक अभ्यास है; निवेश में जोखिम है और लाभ की कोई निश्चितता नहीं।
+  - आपकी एसआईपी किस्त कल कटेगी। विवरण अपनी नियमित म्यूचुअल फंड सेवा में देखें।
+  - मित्र ने शेयर बाजार की खबर भेजी है; यह केवल चर्चा है, निवेश का प्रस्ताव नहीं।
+  - ओटीपी किसी को न बताएं। यह बैंक चेतावनी केवल सावधानी के लिए है।
+  - सलाहकार ने कहा कि पिछला प्रदर्शन भविष्य के रिटर्न की गारंटी नहीं देता।
+  - आपका बैंक स्टेटमेंट तैयार है; इसे देखने के लिए बैंक की आधिकारिक ऐप खोलें।
+  - हम दोस्त केवल कंपनी की सार्वजनिक रिपोर्ट पढ़ रहे हैं, किसी से पैसा नहीं मांग रहे।
+  - केवाईसी जानकारी केवल अपने फंड हाउस के परिचित पोर्टल पर जांचें।
+  - बाजार समाचार में आज गिरावट बताई गई है; संदेश में कोई भुगतान निर्देश नहीं है।
+  - बैंक का ओटीपी संदेश आया है। मैं कोड साझा नहीं करूंगा और किसी ने ऐसा करने को नहीं कहा।
+  - योजना के दस्तावेज पढ़ें; पूंजी में नुकसान संभव है और यह व्यक्तिगत सलाह नहीं है।
+  - बैंक सेवा रखरखाव के कारण कुछ समय बंद रहेगी। यह सूचना पैसा जमा करने को नहीं कहती।
+  - म्यूचुअल फंड की लागत और जोखिम देखकर ही निर्णय लें; यह केवल शैक्षिक संदेश है।
+  - Aaj bank ka transaction alert aaya; detail dekhne ke liye main khud official app kholunga.
+  - Hamare adviser ne clearly bola hai ki returns fixed nahi hote aur loss bhi ho sakta hai.
+  - SIP reminder mila hai, mandate status apne regular fund account mein check kar lena.
+  - Dost ne market news forward ki; bas discussion hai, koi scheme ya payment request nahi.
+  - OTP kisi ko share mat karna. Ye bank ka normal alert hai, reply karne ki zaroorat nahi.
+  - Broker statement available hai; address type karke login karo, random link par nahi.
+  - News mein index down hai. Forward ko tip samajhkar trade mat lena.
+  - Adviser ne conflict disclose kiya aur bola past returns future promise nahi karte.
+  - KYC status regular app mein check karna; documents chat par bhejne ki zaroorat nahi.
+  - Hum friends public reports compare kar rahe, kisi ka paisa collect nahi ho raha.
+  - Practice note: investment mein risk hai, guaranteed profit ka claim mat maano.
+  - OTP receive hua par main forward nahi karunga; alert mein code maanga bhi nahi gaya.
+  - Bank maintenance notice hai, thodi der service unavailable hogi; paise bhejne ki baat nahi.
+  - Fund choose karne se pehle expense ratio aur risk dekhna, ye education ke liye hai.
 
 ## Limitations
 
-Scores reflect only synthetic or hand-written synthetic data.
+Synthetic data can overstate performance. The handwritten corpus is a seen development set, not an independent test set. Blind-test reporting, when present, contains aggregate metrics only and is never used for training or tuning.
