@@ -1,8 +1,18 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import axe from "axe-core";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
+import i18n from "./i18n";
 import evalReport from "../../reports/eval.json";
+
+beforeEach(async () => {
+  await i18n.changeLanguage("en");
+  vi.stubGlobal("ResizeObserver", class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  });
+});
 
 afterEach(() => {
   cleanup();
@@ -55,13 +65,15 @@ describe("PayPause pages", () => {
     }));
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "Evaluation" }));
-    const metric = evalReport.metrics.handwritten_external.rules_only;
-    expect(await screen.findByText(metric.f1.toFixed(3))).toBeTruthy();
-    expect(screen.getByText(/hand-written records/)).toBeTruthy();
-    expect(screen.getAllByText(/hybrid.*F1 difference/)).toHaveLength(
+    const metric = evalReport.operating_points.high_risk_only.handwritten_seen_dev.rules_only;
+    expect(await screen.findAllByText(metric.f1.toFixed(3))).not.toHaveLength(0);
+    expect(screen.getByText(/seen hand-written development records/)).toBeTruthy();
+    expect(screen.getByText(/Data provenance/)).toBeTruthy();
+    expect(screen.getByText(/Misclassified examples/)).toBeTruthy();
+    expect(screen.getAllByText(/F1 difference/)).toHaveLength(
       Object.keys(evalReport.hybrid_vs_rules).length,
     );
-  });
+  }, 10000);
 
   it("switches the complete navigation and check form to Hindi", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({

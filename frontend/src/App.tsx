@@ -24,10 +24,11 @@ type Page = "check" | "how" | "eval" | "limits" | "lost";
 type ChainItem = { status: "WARNING SIGNS" | "USER-CHECK NEEDED" | "UNKNOWN" | "MISMATCH"; findings: string[] };
 type Result = {
   language: string;
-  entities: { value: string; type: string; start: number; end: number }[];
+  entities: { value: string; type: string; start: number; end: number; confidence_note: string }[];
   findings: { id: string; severity: string; chain_link: string; title: string; explanation_en: string; explanation_hi: string; what_to_check: string; evidence: { start: number; end: number }[] }[];
   chain: Record<string, ChainItem>;
   overall_level: string;
+  points_breakdown: { rule: string; points: number; severity: string }[];
   disclaimers: string[];
   official_checks: { title: string; url: string; verified_on?: string }[];
   ml_signal: string;
@@ -185,6 +186,9 @@ export default function App() {
   const [checked, setChecked] = useState<string[]>([]);
   const [evalReport, setEvalReport] = useState<EvalReport | null>(null);
   const [rules, setRules] = useState<RuleInfo[] | null>(null);
+  const [ruleSearch, setRuleSearch] = useState("");
+  const [ruleChainFilter, setRuleChainFilter] = useState("all");
+  const [ruleSeverityFilter, setRuleSeverityFilter] = useState("all");
   const t = (key: string) => String(translate(key, { defaultValue: key }));
 
   useEffect(() => {
@@ -321,10 +325,19 @@ export default function App() {
           <div className="card rule-card"><h2>{t("ruleCatalogue")}</h2>
             {rules === null && <p>{t("evalLoading")}</p>}
             {rules?.length === 0 && <p role="alert">{t("rulesUnavailable")}</p>}
-            {rules && rules.length > 0 && <div className="table-scroll"><table>
+            {rules && rules.length > 0 && <>
+              <div className="rule-filters">
+                <label>{t("search")}<input value={ruleSearch} onChange={(event) => setRuleSearch(event.target.value)} /></label>
+                <label>{t("ruleChain")}<select value={ruleChainFilter} onChange={(event) => setRuleChainFilter(event.target.value)}><option value="all">All</option><option value="message">Message</option><option value="identity">Identity</option><option value="platform">Platform</option><option value="payment">Payment</option></select></label>
+                <label>{t("ruleSeverity")}<select value={ruleSeverityFilter} onChange={(event) => setRuleSeverityFilter(event.target.value)}><option value="all">All</option><option value="critical">Critical</option><option value="warning">Warning</option><option value="info">Info</option></select></label>
+              </div>
+              <div className="table-scroll"><table>
               <thead><tr><th>ID</th><th>{t("findings")}</th><th>{t("ruleSeverity")}</th><th>{t("ruleChain")}</th><th>{t("ruleStatus")}</th></tr></thead>
-              <tbody>{rules.map((rule) => <tr key={rule.id}><th>{rule.id}</th><td>{language === "hi" ? t(`title${rule.id}`) : rule.title}</td><td>{t(`severity${rule.severity[0].toUpperCase()}${rule.severity.slice(1)}`)}</td><td>{t(`chain${rule.chain_link[0].toUpperCase()}${rule.chain_link.slice(1)}`)}</td><td>{t("ruleAvailable")}</td></tr>)}</tbody>
-            </table></div>}
+              <tbody>{rules.filter((rule) => {
+                const matchesSearch = `${rule.id} ${rule.title}`.toLowerCase().includes(ruleSearch.toLowerCase());
+                return matchesSearch && (ruleChainFilter === "all" || rule.chain_link === ruleChainFilter) && (ruleSeverityFilter === "all" || rule.severity === ruleSeverityFilter);
+              }).map((rule) => <tr key={rule.id}><th>{rule.id}</th><td>{language === "hi" ? t(`title${rule.id}`) : rule.title}</td><td>{t(`severity${rule.severity[0].toUpperCase()}${rule.severity.slice(1)}`)}</td><td>{t(`chain${rule.chain_link[0].toUpperCase()}${rule.chain_link.slice(1)}`)}</td><td>{t("ruleAvailable")}</td></tr>)}</tbody>
+            </table></div></>}
           </div>
         </section></HowItWorksPage>}
 
@@ -426,6 +439,11 @@ export default function App() {
         {page === "check" && <CheckPage>
           <section className="hero">
             <p className="eyebrow">{t("checkEyebrow")}</p><h1>{t("checkTitle")}</h1><p className="lead">{t("checkIntro")}</p>
+            <div className="trust-chips" aria-label="Privacy and result characteristics">
+              <span>{language === "hi" ? "कोई संदेश संग्रहीत नहीं" : "No messages stored"}</span>
+              <span>{language === "hi" ? "कोई सुरक्षा निर्णय नहीं" : "No verdicts"}</span>
+              <span>{language === "hi" ? "हर संकेत समझाया गया" : "Explains every flag"}</span>
+            </div>
           </section>
           <section className="layout">
             <form className="card" onSubmit={(event) => { event.preventDefault(); void analyze(); }}>
@@ -459,6 +477,12 @@ export default function App() {
                 <Button type="button" variant="secondary" className="secondary" onClick={() => { setMessage(""); setLink(""); setRecipient(""); setPayment(""); setClaimed(""); setResult(null); setChecked([]); setError(""); }}>{t("clear")}</Button>
               </div>
             </form>
+            <aside className="card live-preview" aria-label={language === "hi" ? "संदेश पूर्वावलोकन" : "Message preview"}>
+              <h2>{language === "hi" ? "पूर्वावलोकन" : "Live preview"}</h2>
+              {message.trim() ? <p className="message-preview-text">{message}</p> : <p className="muted">{language === "hi" ? "जाँच शुरू करने के लिए संदेश पेस्ट करें या उदाहरण चुनें।" : "Paste a message or choose a sample to begin."}</p>}
+              <small>{message.length}/5000</small>
+            </aside>
+            {loading && <div className="card skeleton-state" role="status" aria-label={t("checking")}><span className="pause"><Pause size={18} /></span><div className="skeleton-line" /><div className="skeleton-line short" /></div>}
             {error && <p role="alert" className="error-note">{error}</p>}
 
             {result && <section
@@ -503,6 +527,17 @@ export default function App() {
                   <strong>{t(titleKeys[finding.id] ?? "") || finding.title}</strong>
                   <label className="check"><input type="checkbox" checked onChange={() => setChecked((current) => current.filter((id) => id !== finding.id))} /> {t("noCheck")}</label>
                 </article>)}
+              </section>}
+              {result.points_breakdown?.length > 0 && <section className="points-breakdown">
+                <h3>{language === "hi" ? "यह स्तर क्यों मिला" : "Why this level"}</h3>
+                <ul>{result.points_breakdown.map((point) => <li key={`${point.rule}-${point.points}`}><strong>{point.rule}</strong>: {point.points} points ({point.severity})</li>)}</ul>
+              </section>}
+              {result.entities.length > 0 && <section className="entity-table">
+                <h3>{language === "hi" ? "निकाली गई जानकारी" : "Extracted entities"}</h3>
+                <div className="table-scroll"><table>
+                  <thead><tr><th>{language === "hi" ? "प्रकार" : "Type"}</th><th>{language === "hi" ? "मान" : "Value"}</th><th>{language === "hi" ? "संदर्भ" : "Confidence note"}</th></tr></thead>
+                  <tbody>{result.entities.map((entity, index) => <tr key={`${entity.type}-${index}`}><th>{entity.type}</th><td>{entity.type === "upi_id" || entity.type === "account" ? "••••••" : entity.value}</td><td>{entity.confidence_note}</td></tr>)}</tbody>
+                </table></div>
               </section>}
               <div className="official-checks"><h3>{t("useOfficial")}</h3>
                 {result.official_checks.map((check) => <p key={check.url}><a href={check.url} target="_blank" rel="noopener noreferrer">{displayOfficialTitle(check.title, language, t)}</a> <span className="muted">— {language === "hi" ? t("linkVerificationStatus") : check.verified_on ?? t("linkVerificationStatus")}</span></p>)}
