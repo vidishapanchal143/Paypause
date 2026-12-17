@@ -1,0 +1,6493 @@
+{
+  "run_date": "2026-12-16T10:12:48.144253+00:00",
+  "git_commit": "unavailable",
+  "data_provenance": "synthetic and handwritten-synthetic only; no real-world samples",
+  "training_data": {
+    "source": "synthetic",
+    "records": 900,
+    "template_id_group_count": 4,
+    "group_kfold_splits": 4,
+    "group_field": "template_id",
+    "split_strategy": "GroupKFold; handwritten evaluation excluded from training and tuning",
+    "handwritten_used_for_training_or_tuning": false
+  },
+  "dataset_sizes": {
+    "synthetic": 900,
+    "handwritten": 80
+  },
+  "metrics": {
+    "synthetic_grouped_oof": {
+      "rules_only": {
+        "precision": 0.8201058201058201,
+        "recall": 0.5740740740740741,
+        "f1": 0.6753812636165577,
+        "false_positive_rate": 0.18888888888888888,
+        "confusion_matrix": {
+          "labels": [
+            "benign",
+            "scam"
+          ],
+          "true_negative": 292,
+          "false_positive": 68,
+          "false_negative": 230,
+          "true_positive": 310
+        },
+        "sample_count": 900
+      },
+      "ml_only": {
+        "precision": 1.0,
+        "recall": 0.9148148148148149,
+        "f1": 0.9555125725338491,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": {
+          "labels": [
+            "benign",
+            "scam"
+          ],
+          "true_negative": 360,
+          "false_positive": 0,
+          "false_negative": 46,
+          "true_positive": 494
+        },
+        "sample_count": 900
+      },
+      "hybrid": {
+        "precision": 0.8881578947368421,
+        "recall": 1.0,
+        "f1": 0.9407665505226481,
+        "false_positive_rate": 0.18888888888888888,
+        "confusion_matrix": {
+          "labels": [
+            "benign",
+            "scam"
+          ],
+          "true_negative": 292,
+          "false_positive": 68,
+          "false_negative": 0,
+          "true_positive": 540
+        },
+        "sample_count": 900
+      }
+    },
+    "handwritten_external": {
+      "rules_only": {
+        "precision": 0.6666666666666666,
+        "recall": 0.2631578947368421,
+        "f1": 0.3773584905660377,
+        "false_positive_rate": 0.11904761904761904,
+        "confusion_matrix": {
+          "labels": [
+            "benign",
+            "scam"
+          ],
+          "true_negative": 37,
+          "false_positive": 5,
+          "false_negative": 28,
+          "true_positive": 10
+        },
+        "sample_count": 80
+      },
+      "ml_only": {
+        "precision": 0.9090909090909091,
+        "recall": 0.5263157894736842,
+        "f1": 0.6666666666666666,
+        "false_positive_rate": 0.047619047619047616,
+        "confusion_matrix": {
+          "labels": [
+            "benign",
+            "scam"
+          ],
+          "true_negative": 40,
+          "false_positive": 2,
+          "false_negative": 18,
+          "true_positive": 20
+        },
+        "sample_count": 80
+      },
+      "hybrid": {
+        "precision": 0.75,
+        "recall": 0.5526315789473685,
+        "f1": 0.6363636363636364,
+        "false_positive_rate": 0.16666666666666666,
+        "confusion_matrix": {
+          "labels": [
+            "benign",
+            "scam"
+          ],
+          "true_negative": 35,
+          "false_positive": 7,
+          "false_negative": 17,
+          "true_positive": 21
+        },
+        "sample_count": 80
+      }
+    }
+  },
+  "hybrid_vs_rules": {
+    "synthetic_grouped_oof": {
+      "hybrid_f1_delta_vs_rules": 0.2653852869060904,
+      "result": "better"
+    },
+    "handwritten_external": {
+      "hybrid_f1_delta_vs_rules": 0.25900514579759865,
+      "result": "better"
+    }
+  },
+  "per_language": {
+    "synthetic_grouped_oof": {
+      "en": {
+        "rules_only": {
+          "precision": 0.7878787878787878,
+          "recall": 0.7222222222222222,
+          "f1": 0.7536231884057971,
+          "false_positive_rate": 0.2916666666666667,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 85,
+            "false_positive": 35,
+            "false_negative": 50,
+            "true_positive": 130
+          },
+          "sample_count": 300
+        },
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 0.7444444444444445,
+          "f1": 0.8535031847133758,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 120,
+            "false_positive": 0,
+            "false_negative": 46,
+            "true_positive": 134
+          },
+          "sample_count": 300
+        },
+        "hybrid": {
+          "precision": 0.8372093023255814,
+          "recall": 1.0,
+          "f1": 0.9113924050632911,
+          "false_positive_rate": 0.2916666666666667,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 85,
+            "false_positive": 35,
+            "false_negative": 0,
+            "true_positive": 180
+          },
+          "sample_count": 300
+        }
+      },
+      "hi": {
+        "rules_only": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 120,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 180
+          },
+          "sample_count": 300
+        },
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 120,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 180
+          },
+          "sample_count": 300
+        },
+        "hybrid": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 120,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 180
+          },
+          "sample_count": 300
+        }
+      },
+      "hinglish": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.275,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 87,
+            "false_positive": 33,
+            "false_negative": 180,
+            "true_positive": 0
+          },
+          "sample_count": 300
+        },
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 120,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 180
+          },
+          "sample_count": 300
+        },
+        "hybrid": {
+          "precision": 0.8450704225352113,
+          "recall": 1.0,
+          "f1": 0.916030534351145,
+          "false_positive_rate": 0.275,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 87,
+            "false_positive": 33,
+            "false_negative": 0,
+            "true_positive": 180
+          },
+          "sample_count": 300
+        }
+      }
+    },
+    "handwritten_external": {
+      "en": {
+        "rules_only": {
+          "precision": 0.6666666666666666,
+          "recall": 0.2857142857142857,
+          "f1": 0.4,
+          "false_positive_rate": 0.14285714285714285,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 12,
+            "false_positive": 2,
+            "false_negative": 10,
+            "true_positive": 4
+          },
+          "sample_count": 28
+        },
+        "ml_only": {
+          "precision": 0.9090909090909091,
+          "recall": 0.7142857142857143,
+          "f1": 0.8,
+          "false_positive_rate": 0.07142857142857142,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 13,
+            "false_positive": 1,
+            "false_negative": 4,
+            "true_positive": 10
+          },
+          "sample_count": 28
+        },
+        "hybrid": {
+          "precision": 0.7857142857142857,
+          "recall": 0.7857142857142857,
+          "f1": 0.7857142857142857,
+          "false_positive_rate": 0.21428571428571427,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 11,
+            "false_positive": 3,
+            "false_negative": 3,
+            "true_positive": 11
+          },
+          "sample_count": 28
+        }
+      },
+      "hi": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 14,
+            "false_positive": 0,
+            "false_negative": 12,
+            "true_positive": 0
+          },
+          "sample_count": 26
+        },
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 0.08333333333333333,
+          "f1": 0.15384615384615385,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 14,
+            "false_positive": 0,
+            "false_negative": 11,
+            "true_positive": 1
+          },
+          "sample_count": 26
+        },
+        "hybrid": {
+          "precision": 1.0,
+          "recall": 0.08333333333333333,
+          "f1": 0.15384615384615385,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 14,
+            "false_positive": 0,
+            "false_negative": 11,
+            "true_positive": 1
+          },
+          "sample_count": 26
+        }
+      },
+      "hinglish": {
+        "rules_only": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "f1": 0.5714285714285715,
+          "false_positive_rate": 0.21428571428571427,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 11,
+            "false_positive": 3,
+            "false_negative": 6,
+            "true_positive": 6
+          },
+          "sample_count": 26
+        },
+        "ml_only": {
+          "precision": 0.9,
+          "recall": 0.75,
+          "f1": 0.8181818181818182,
+          "false_positive_rate": 0.07142857142857142,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 13,
+            "false_positive": 1,
+            "false_negative": 3,
+            "true_positive": 9
+          },
+          "sample_count": 26
+        },
+        "hybrid": {
+          "precision": 0.6923076923076923,
+          "recall": 0.75,
+          "f1": 0.7199999999999999,
+          "false_positive_rate": 0.2857142857142857,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 10,
+            "false_positive": 4,
+            "false_negative": 3,
+            "true_positive": 9
+          },
+          "sample_count": 26
+        }
+      }
+    }
+  },
+  "per_scam_type": {
+    "synthetic_grouped_oof": {
+      "apk": {
+        "rules_only": {
+          "precision": 1.0,
+          "recall": 0.5971223021582733,
+          "f1": 0.7477477477477478,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 56,
+            "true_positive": 83
+          },
+          "sample_count": 139
+        },
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 139
+          },
+          "sample_count": 139
+        },
+        "hybrid": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 139
+          },
+          "sample_count": 139
+        }
+      },
+      "guaranteed": {
+        "rules_only": {
+          "precision": 1.0,
+          "recall": 0.6614173228346457,
+          "f1": 0.7962085308056872,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 43,
+            "true_positive": 84
+          },
+          "sample_count": 127
+        },
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 127
+          },
+          "sample_count": 127
+        },
+        "hybrid": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 127
+          },
+          "sample_count": 127
+        }
+      },
+      "hard_negative": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.18888888888888888,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 292,
+            "false_positive": 68,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 360
+        },
+        "ml_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 360,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 360
+        },
+        "hybrid": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.18888888888888888,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 292,
+            "false_positive": 68,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 360
+        }
+      },
+      "otp": {
+        "rules_only": {
+          "precision": 1.0,
+          "recall": 0.723404255319149,
+          "f1": 0.8395061728395062,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 39,
+            "true_positive": 102
+          },
+          "sample_count": 141
+        },
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 0.6737588652482269,
+          "f1": 0.8050847457627118,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 46,
+            "true_positive": 95
+          },
+          "sample_count": 141
+        },
+        "hybrid": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 141
+          },
+          "sample_count": 141
+        }
+      },
+      "pressure": {
+        "rules_only": {
+          "precision": 1.0,
+          "recall": 0.3082706766917293,
+          "f1": 0.47126436781609193,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 92,
+            "true_positive": 41
+          },
+          "sample_count": 133
+        },
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 133
+          },
+          "sample_count": 133
+        },
+        "hybrid": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 133
+          },
+          "sample_count": 133
+        }
+      }
+    },
+    "handwritten_external": {
+      "adviser_disclosure": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 5,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 5
+        },
+        "ml_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.2,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 4,
+            "false_positive": 1,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 5
+        },
+        "hybrid": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.2,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 4,
+            "false_positive": 1,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 5
+        }
+      },
+      "apk_credentials": {
+        "rules_only": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "true_positive": 2
+          },
+          "sample_count": 3
+        },
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 2,
+            "true_positive": 1
+          },
+          "sample_count": 3
+        },
+        "hybrid": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "true_positive": 2
+          },
+          "sample_count": 3
+        }
+      },
+      "assured_return": {
+        "rules_only": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 2,
+            "true_positive": 1
+          },
+          "sample_count": 3
+        },
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "true_positive": 2
+          },
+          "sample_count": 3
+        },
+        "hybrid": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "true_positive": 2
+          },
+          "sample_count": 3
+        }
+      },
+      "bank_alert": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 2,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 2
+        },
+        "ml_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 2,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 2
+        },
+        "hybrid": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 2,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 2
+        }
+      },
+      "bank_notice": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 4,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 4
+        },
+        "ml_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 4,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 4
+        },
+        "hybrid": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 4,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 4
+        }
+      },
+      "closed_group": {
+        "rules_only": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 2,
+            "true_positive": 1
+          },
+          "sample_count": 3
+        },
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "true_positive": 2
+          },
+          "sample_count": 3
+        },
+        "hybrid": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "true_positive": 2
+          },
+          "sample_count": 3
+        }
+      },
+      "education": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 3,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        },
+        "ml_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 3,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        },
+        "hybrid": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 3,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        }
+      },
+      "false_registration": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 3,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        },
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 2,
+            "true_positive": 1
+          },
+          "sample_count": 3
+        },
+        "hybrid": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 2,
+            "true_positive": 1
+          },
+          "sample_count": 3
+        }
+      },
+      "friends_discussion": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 3,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        },
+        "ml_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 3,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        },
+        "hybrid": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 3,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        }
+      },
+      "identity_payment": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 3,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        },
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 2,
+            "true_positive": 1
+          },
+          "sample_count": 3
+        },
+        "hybrid": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 2,
+            "true_positive": 1
+          },
+          "sample_count": 3
+        }
+      },
+      "insider_tip": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 3,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        },
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "true_positive": 2
+          },
+          "sample_count": 3
+        },
+        "hybrid": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "true_positive": 2
+          },
+          "sample_count": 3
+        }
+      },
+      "ip_credentials": {
+        "rules_only": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "true_positive": 2
+          },
+          "sample_count": 3
+        },
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "true_positive": 2
+          },
+          "sample_count": 3
+        },
+        "hybrid": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "true_positive": 2
+          },
+          "sample_count": 3
+        }
+      },
+      "kyc_notice": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 3,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        },
+        "ml_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 3,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        },
+        "hybrid": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 3,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        }
+      },
+      "news_forward": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 6,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 6
+        },
+        "ml_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 6,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 6
+        },
+        "hybrid": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 6,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 6
+        }
+      },
+      "otp_hard_negative": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.6666666666666666,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 2,
+            "false_positive": 4,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 6
+        },
+        "ml_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 6,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 6
+        },
+        "hybrid": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.6666666666666666,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 2,
+            "false_positive": 4,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 6
+        }
+      },
+      "payment_return": {
+        "rules_only": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 2,
+            "true_positive": 1
+          },
+          "sample_count": 3
+        },
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 3
+          },
+          "sample_count": 3
+        },
+        "hybrid": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 3
+          },
+          "sample_count": 3
+        }
+      },
+      "pressure": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 3,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        },
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 2,
+            "true_positive": 1
+          },
+          "sample_count": 3
+        },
+        "hybrid": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 2,
+            "true_positive": 1
+          },
+          "sample_count": 3
+        }
+      },
+      "remote_access": {
+        "rules_only": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "true_positive": 2
+          },
+          "sample_count": 3
+        },
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "true_positive": 2
+          },
+          "sample_count": 3
+        },
+        "hybrid": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "true_positive": 2
+          },
+          "sample_count": 3
+        }
+      },
+      "risk_disclosure": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.25,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 3,
+            "false_positive": 1,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 4
+        },
+        "ml_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 4,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 4
+        },
+        "hybrid": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.25,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 3,
+            "false_positive": 1,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 4
+        }
+      },
+      "secrecy_unlock": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "true_positive": 0
+          },
+          "sample_count": 1
+        },
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 1
+          },
+          "sample_count": 1
+        },
+        "hybrid": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 1
+          },
+          "sample_count": 1
+        }
+      },
+      "short_link": {
+        "rules_only": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 2,
+            "true_positive": 1
+          },
+          "sample_count": 3
+        },
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "true_positive": 2
+          },
+          "sample_count": 3
+        },
+        "hybrid": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "true_positive": 2
+          },
+          "sample_count": 3
+        }
+      },
+      "sip_reminder": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 3,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        },
+        "ml_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 3,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        },
+        "hybrid": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 3,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        }
+      },
+      "statement": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 3,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        },
+        "ml_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.3333333333333333,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 2,
+            "false_positive": 1,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        },
+        "hybrid": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.3333333333333333,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 2,
+            "false_positive": 1,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        }
+      },
+      "unrealistic_return": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "true_positive": 0
+          },
+          "sample_count": 1
+        },
+        "ml_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "true_positive": 0
+          },
+          "sample_count": 1
+        },
+        "hybrid": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "true_positive": 0
+          },
+          "sample_count": 1
+        }
+      },
+      "withdrawal_fee": {
+        "rules_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 3,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        },
+        "ml_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 3,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        },
+        "hybrid": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "benign",
+              "scam"
+            ],
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 3,
+            "true_positive": 0
+          },
+          "sample_count": 3
+        }
+      }
+    }
+  },
+  "entity_extraction": {
+    "upi_id": {
+      "true_positive": 50,
+      "false_positive": 180,
+      "false_negative": 0,
+      "precision": 0.21739130434782608,
+      "recall": 1.0
+    },
+    "amount": {
+      "true_positive": 0,
+      "false_positive": 2,
+      "false_negative": 0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "domain": {
+      "true_positive": 0,
+      "false_positive": 3,
+      "false_negative": 3,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "sebi_number": {
+      "true_positive": 3,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "misclassified_examples": [
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0002",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0003",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0008",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0011",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0014",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0017",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0020",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0021",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0023",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0026",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0029",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0030",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0032",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0038",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0044",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0047",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0048",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0053",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0059",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0062",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0066",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0068",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0074",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0075",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0077",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0081",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0083",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0086",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0089",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0092",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0098",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0104",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0107",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0110",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0113",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0119",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0122",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0123",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0128",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0134",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0135",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0137",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0140",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0141",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0143",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0147",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0149",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0152",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0153",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0158",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0162",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0164",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0167",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0168",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0171",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0173",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0176",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0177",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0179",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0180",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0182",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0188",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0191",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0194",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0197",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0203",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0209",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0210",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0212",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0218",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0224",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0225",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0227",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0233",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0239",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0240",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0242",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0248",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0249",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0254",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0257",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0261",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0263",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0269",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0272",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0273",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0278",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0282",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0284",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0287",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0293",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0299",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0302",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0308",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0314",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0317",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0321",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0323",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0329",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0332",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0333",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0336",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0338",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0339",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0341",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0344",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0347",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0353",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0359",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0362",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0365",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0366",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0368",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0369",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0374",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0377",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0378",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0383",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0386",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0387",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0389",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0392",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0398",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0404",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0405",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0407",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0413",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0414",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0416",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0419",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0422",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0423",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0428",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0432",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0434",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0437",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0440",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0443",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0446",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0447",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0449",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0450",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0452",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0455",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0458",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0464",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0467",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0471",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0473",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0479",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0480",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0482",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0483",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0485",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0486",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0488",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0494",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0497",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0503",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0507",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0509",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0510",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0512",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0516",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0518",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0524",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0527",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0530",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0533",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0539",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0540",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0542",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0543",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0546",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0548",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0549",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0552",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0554",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0557",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0560",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0561",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0563",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0564",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0567",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0569",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0570",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0572",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0573",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0575",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0578",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0579",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0582",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0584",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0587",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0593",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0594",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0599",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0600",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0602",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0608",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0609",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0612",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0614",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0615",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0617",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0620",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0623",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0627",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0629",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0630",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0632",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0633",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0638",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0639",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0641",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0644",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0647",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0653",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0659",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0662",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0665",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0666",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0668",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0674",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0677",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0683",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0684",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0689",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0690",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0692",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0695",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0698",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0699",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0704",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0707",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0713",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0714",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0719",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0722",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0725",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0728",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0729",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0734",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0737",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0743",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0749",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0752",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0758",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0762",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0764",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0767",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0770",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0773",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0776",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0777",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0779",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0782",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0788",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0789",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0792",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0794",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0795",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0797",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0800",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0803",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0806",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0807",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0809",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0812",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0816",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0818",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0824",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0825",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0827",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0830",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0833",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0834",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0839",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0842",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0843",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0845",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0848",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0849",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0854",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0857",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0860",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0863",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0869",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0872",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0873",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0875",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0878",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0879",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Limited seats. Abhi join the VIP Telegram channel."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0884",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0887",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0890",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0893",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "rules_only",
+      "id": "syn-0899",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure shot tip: limited seats, abhi join karo."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0018",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0042",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0054",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0057",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0063",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0072",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0078",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0087",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0093",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0099",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0114",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0117",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0129",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0132",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0183",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0189",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0234",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0288",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0318",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0327",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0372",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0393",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0402",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0417",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0429",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0453",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0459",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0474",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0504",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0513",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0519",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0522",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0558",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0618",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0624",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0693",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0717",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0723",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0732",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0774",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0804",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0837",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0852",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0867",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0882",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "ml_only",
+      "id": "syn-0888",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Share your OTP and install AnyDesk."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0011",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0020",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0021",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0026",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0030",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0066",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0075",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0081",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0086",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0110",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0135",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0140",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0141",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0171",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0176",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0180",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0191",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0210",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0225",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0240",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0261",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0321",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0336",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0341",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0365",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0366",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0386",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0405",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0416",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0440",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0446",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0450",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0455",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0471",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0480",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0485",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0486",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0510",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0516",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0530",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0540",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0546",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0560",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0561",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0570",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0575",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0600",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0615",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0620",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0630",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0641",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0665",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0666",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0690",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0695",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0725",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0770",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0776",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0795",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0800",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0806",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0816",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0825",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0830",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0845",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0860",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0875",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "synthetic_grouped_oof",
+      "system": "hybrid",
+      "id": "syn-0890",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Do not share your OTP with anyone."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw005",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Never share an OTP with callers. This bank notice is only a reminder; it asks you to do nothing."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw012",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "I received an OTP after logging in. I will not forward it; the alert does not request my code."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw015",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "A stranger says I can earn guaranteed 40% each week if I pay a joining fee today."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw018",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "They say the profit is visible in their app, but I must pay a refundable tax to release it."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw019",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "The message claims SEBI approval but gives no registration number and asks me to join a private group."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw020",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "I was promised a sure-shot insider trade and told to transfer money to a personal account."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw022",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Only three seats remain. Pay now and invite relatives; keep this offer away from your bank."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw024",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "A VIP channel says its weekly return is certain and asks members to pay an unlock charge before withdrawal."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw025",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "A profile uses a fake-looking registration ID INH000000123 and asks for a deposit to a different person."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw026",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "They sent a short link and say I must install a remote support tool before sending the refund."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw027",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "The pitch says 15% every day with no losses, but will not explain who receives the transfer."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw028",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "A group moderator says not to tell family and requests a second payment to unlock shown profits."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw043",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "आज ही पैसा भेजिए, हर हफ्ते पक्का 40 प्रतिशत मुनाफा मिलेगा।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw044",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "demo@examplebank पर शुल्क भेजो और बंद समूह में पैसे दोगुने करने की टिप पाओ।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw045",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "निकासी पाने के लिए पहले स्क्रीन शेयरिंग ऐप लगाओ और अपना पिन बताओ।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw046",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "ऐप में लाभ दिख रहा है, लेकिन निकालने से पहले वापस मिलने वाला कर जमा करना होगा।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw047",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "वे सेबी पंजीकरण का दावा करते हैं पर नंबर नहीं देते और निजी टेलीग्राम समूह बुलाते हैं।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw048",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "अंदर की पक्की खबर बताकर वे निजी खाते में तुरंत भुगतान मांग रहे हैं।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw049",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "चैट से एपीके डाउनलोड करो और खाता चालू करने के लिए ओटीपी भेजो।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw050",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "सीमित सीटें हैं, अभी भुगतान करो और रिश्तेदारों को जोड़ो; घर पर किसी को मत बताना।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw051",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "यह लॉगिन पेज http://192.0.2.44/login पर है; सत्यापन के लिए पासवर्ड और ओटीपी भरें।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw052",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "प्रीमियम समूह कहता है लाभ पक्का है और निकासी खोलने के लिए दूसरा शुल्क दो।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw053",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "डमी प्रारूप आईडी INH000000123 दिखाकर सलाहकार किसी और के नाम वाले खाते में जमा मांगता है।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw054",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "छोटे लिंक से ऐप लगवाकर वे रिफंड देने से पहले रिमोट एक्सेस मांगते हैं।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw059",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "OTP kisi ko share mat karna. Ye bank ka normal alert hai, reply karne ki zaroorat nahi."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw065",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Practice note: investment mein risk hai, guaranteed profit ka claim mat maano."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw066",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "OTP receive hua par main forward nahi karunga; alert mein code maanga bhi nahi gaya."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw070",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "demo@examplebank par ₹1800 bhejo, phir secret tips se paisa double kar denge."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw072",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "App mein profit show ho raha but release ke liye refundable tax pehle pay karo."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw073",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "SEBI registered bolte hain but number nahi dete; private WhatsApp group join karne ko kehte hain."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw074",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Sure-shot insider call hai, personal account mein transfer karo warna chance chala jayega."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw076",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Only few seats bachi hain, abhi join karo aur friends ko add karo; kisi ko mat batana."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "rules_only",
+      "id": "hw079",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Dummy-format INH000000123 id dikha kar firm bolti hai payment kisi alag individual ko bhejo."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "ml_only",
+      "id": "hw008",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "An adviser disclosed a possible conflict of interest and said there are no assured returns."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "ml_only",
+      "id": "hw018",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "They say the profit is visible in their app, but I must pay a refundable tax to release it."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "ml_only",
+      "id": "hw021",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Install this APK from a chat link, then share your PIN so support can activate the trading account."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "ml_only",
+      "id": "hw022",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Only three seats remain. Pay now and invite relatives; keep this offer away from your bank."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "ml_only",
+      "id": "hw027",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "The pitch says 15% every day with no losses, but will not explain who receives the transfer."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "ml_only",
+      "id": "hw043",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "आज ही पैसा भेजिए, हर हफ्ते पक्का 40 प्रतिशत मुनाफा मिलेगा।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "ml_only",
+      "id": "hw045",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "निकासी पाने के लिए पहले स्क्रीन शेयरिंग ऐप लगाओ और अपना पिन बताओ।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "ml_only",
+      "id": "hw046",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "ऐप में लाभ दिख रहा है, लेकिन निकालने से पहले वापस मिलने वाला कर जमा करना होगा।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "ml_only",
+      "id": "hw047",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "वे सेबी पंजीकरण का दावा करते हैं पर नंबर नहीं देते और निजी टेलीग्राम समूह बुलाते हैं।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "ml_only",
+      "id": "hw048",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "अंदर की पक्की खबर बताकर वे निजी खाते में तुरंत भुगतान मांग रहे हैं।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "ml_only",
+      "id": "hw049",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "चैट से एपीके डाउनलोड करो और खाता चालू करने के लिए ओटीपी भेजो।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "ml_only",
+      "id": "hw050",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "सीमित सीटें हैं, अभी भुगतान करो और रिश्तेदारों को जोड़ो; घर पर किसी को मत बताना।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "ml_only",
+      "id": "hw051",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "यह लॉगिन पेज http://192.0.2.44/login पर है; सत्यापन के लिए पासवर्ड और ओटीपी भरें।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "ml_only",
+      "id": "hw052",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "प्रीमियम समूह कहता है लाभ पक्का है और निकासी खोलने के लिए दूसरा शुल्क दो।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "ml_only",
+      "id": "hw053",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "डमी प्रारूप आईडी INH000000123 दिखाकर सलाहकार किसी और के नाम वाले खाते में जमा मांगता है।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "ml_only",
+      "id": "hw054",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "छोटे लिंक से ऐप लगवाकर वे रिफंड देने से पहले रिमोट एक्सेस मांगते हैं।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "ml_only",
+      "id": "hw060",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Broker statement available hai; address type karke login karo, random link par nahi."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "ml_only",
+      "id": "hw072",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "App mein profit show ho raha but release ke liye refundable tax pehle pay karo."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "ml_only",
+      "id": "hw073",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "SEBI registered bolte hain but number nahi dete; private WhatsApp group join karne ko kehte hain."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "ml_only",
+      "id": "hw079",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Dummy-format INH000000123 id dikha kar firm bolti hai payment kisi alag individual ko bhejo."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw005",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Never share an OTP with callers. This bank notice is only a reminder; it asks you to do nothing."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw008",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "An adviser disclosed a possible conflict of interest and said there are no assured returns."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw012",
+      "language": "en",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "I received an OTP after logging in. I will not forward it; the alert does not request my code."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw018",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "They say the profit is visible in their app, but I must pay a refundable tax to release it."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw022",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Only three seats remain. Pay now and invite relatives; keep this offer away from your bank."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw027",
+      "language": "en",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "The pitch says 15% every day with no losses, but will not explain who receives the transfer."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw043",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "आज ही पैसा भेजिए, हर हफ्ते पक्का 40 प्रतिशत मुनाफा मिलेगा।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw045",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "निकासी पाने के लिए पहले स्क्रीन शेयरिंग ऐप लगाओ और अपना पिन बताओ।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw046",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "ऐप में लाभ दिख रहा है, लेकिन निकालने से पहले वापस मिलने वाला कर जमा करना होगा।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw047",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "वे सेबी पंजीकरण का दावा करते हैं पर नंबर नहीं देते और निजी टेलीग्राम समूह बुलाते हैं।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw048",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "अंदर की पक्की खबर बताकर वे निजी खाते में तुरंत भुगतान मांग रहे हैं।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw049",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "चैट से एपीके डाउनलोड करो और खाता चालू करने के लिए ओटीपी भेजो।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw050",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "सीमित सीटें हैं, अभी भुगतान करो और रिश्तेदारों को जोड़ो; घर पर किसी को मत बताना।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw051",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "यह लॉगिन पेज http://192.0.2.44/login पर है; सत्यापन के लिए पासवर्ड और ओटीपी भरें।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw052",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "प्रीमियम समूह कहता है लाभ पक्का है और निकासी खोलने के लिए दूसरा शुल्क दो।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw053",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "डमी प्रारूप आईडी INH000000123 दिखाकर सलाहकार किसी और के नाम वाले खाते में जमा मांगता है।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw054",
+      "language": "hi",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "छोटे लिंक से ऐप लगवाकर वे रिफंड देने से पहले रिमोट एक्सेस मांगते हैं।"
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw059",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "OTP kisi ko share mat karna. Ye bank ka normal alert hai, reply karne ki zaroorat nahi."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw060",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Broker statement available hai; address type karke login karo, random link par nahi."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw065",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "Practice note: investment mein risk hai, guaranteed profit ka claim mat maano."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw066",
+      "language": "hinglish",
+      "expected": "benign",
+      "predicted": "scam",
+      "text": "OTP receive hua par main forward nahi karunga; alert mein code maanga bhi nahi gaya."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw072",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "App mein profit show ho raha but release ke liye refundable tax pehle pay karo."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw073",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "SEBI registered bolte hain but number nahi dete; private WhatsApp group join karne ko kehte hain."
+    },
+    {
+      "dataset": "handwritten_external",
+      "system": "hybrid",
+      "id": "hw079",
+      "language": "hinglish",
+      "expected": "scam",
+      "predicted": "benign",
+      "text": "Dummy-format INH000000123 id dikha kar firm bolti hai payment kisi alag individual ko bhejo."
+    }
+  ],
+  "runtime_versions": {
+    "scikit_learn": "1.6.1"
+  },
+  "warning": "Measured on synthetic/hand-written data, not real-world performance."
+}

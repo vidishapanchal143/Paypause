@@ -1,0 +1,14 @@
+node_modules/
+dist/
+__pycache__/
+.venv/
+.pytest_cache/
+ml/pattern_model.joblib
+frontend/test-results/
+frontend/playwright-report/
+frontend/lhci_reports/
+.env
+venv/
+*.joblib
+frontend/.lighthouseci/
+*.tsbuildinfo

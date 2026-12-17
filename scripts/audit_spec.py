@@ -1,0 +1,31 @@
+import re
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+FORBIDDEN = re.compile(r"\b(?:safe|genuine|legit|trusted|verified)\b", re.I)
+
+
+def audit() -> None:
+    failures = []
+    for path in ROOT.rglob("*"):
+        if not path.is_file() or any(part in {".git", ".venv", "node_modules", "dist"} for part in path.parts):
+            continue
+        if path.name in {"package.json", "package-lock.json"}:
+            continue
+        if path == Path(__file__).resolve():
+            continue
+        if path.suffix.lower() not in {".py", ".ts", ".tsx", ".js", ".json", ".md", ".html", ".css", ".yaml", ".yml"}:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        if FORBIDDEN.search(text):
+            failures.append(str(path.relative_to(ROOT)))
+    if failures:
+        raise SystemExit("Forbidden wording found in: " + ", ".join(failures))
+
+
+if __name__ == "__main__":
+    audit()

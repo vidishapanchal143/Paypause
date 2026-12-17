@@ -1,0 +1,10 @@
+{
+  "brands": [
+    {
+      "name": "Example Brokerage",
+      "domains": ["example.com"],
+      "synthetic_test_entry": true
+    }
+  ],
+  "note": "HUMAN MUST VERIFY BEFORE DEPLOY; Example Brokerage is a fictional test brand."
+}
