@@ -40,7 +40,7 @@ export function ChainView({ chain, labels, findings, language, t }: ChainViewPro
             className="node"
             initial={reduceMotion ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.18, delay: reduceMotion ? 0 : index * 0.045, ease: "easeOut" }}
+            transition={{ duration: 0.24, delay: reduceMotion ? 0 : index * 0.045, ease: "easeOut" }}
           >
             <div className="node-top">
               <span aria-hidden="true">{index + 1}</span>

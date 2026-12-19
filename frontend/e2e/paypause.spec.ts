@@ -81,7 +81,7 @@ test("switches all navigation and page copy to Hindi", async ({ page }) => {
   await expect(page.getByText(/संदेश, बताई गई पहचान, प्लेटफ़ॉर्म/)).toBeVisible();
   await page.getByRole("button", { name: "मूल्यांकन" }).click();
   await expect(page.getByRole("heading", { name: "मापा गया, प्रचार नहीं।" })).toBeVisible();
-  await expect(page.getByText(/सिंथेटिक.*वास्तविक दुनिया के प्रदर्शन से नहीं/).first()).toBeVisible();
+  await expect(page.getByText("सिंथेटिक / स्वयं-लिखित / देखा गया विकास सेट, वास्तविक दुनिया का प्रदर्शन नहीं")).toBeVisible();
   await page.getByRole("button", { name: "सीमाएँ और गोपनीयता" }).click();
   await expect(page.getByRole("heading", { name: "जानें कि यह टूल क्या नहीं कर सकता।" })).toBeVisible();
   await expect(page.getByText(/यह पंजीकरण या प्रस्ताव की पुष्टि/)).toBeVisible();
@@ -107,6 +107,13 @@ test("evaluation page renders its empty state", async ({ page }) => {
   await page.getByRole("button", { name: "Evaluation" }).click();
   await expect(page.getByText("No evaluation report is available yet. Run the evaluation script to create one.")).toBeVisible();
   await expect(page.getByText("Independent blind test: not yet run")).toBeVisible();
+});
+
+test("reduced-motion preference disables page entrance motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const animationName = await page.locator(".page").evaluate((element) => getComputedStyle(element).animationName);
+  expect(animationName).toBe("none");
 });
 
 test("axe reports no accessibility violations on every page", async ({ page }) => {
@@ -139,7 +146,7 @@ test("axe reports no accessibility violations on every page", async ({ page }) =
   }
 });
 
-test("visual QA matrix has no overflow or console errors and captures screenshots", { timeout: 120000 }, async ({ page }) => {
+test("visual QA matrix has no overflow or console errors and captures screenshots", { timeout: 120000 }, async ({ page }, testInfo) => {
   await page.route("**/api/eval-report", async (route) => {
     await route.fulfill({ json: { status: "empty" } });
   });
@@ -147,7 +154,7 @@ test("visual QA matrix has no overflow or console errors and captures screenshot
     await route.fulfill({ json: rulesResponse });
   });
 
-  const output = resolve("screenshots", "visual");
+  const output = testInfo.outputPath("visual");
   mkdirSync(output, { recursive: true });
   for (const width of [360, 768, 1280]) {
     await page.setViewportSize({ width, height: width === 360 ? 800 : 900 });
