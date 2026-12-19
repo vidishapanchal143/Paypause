@@ -360,6 +360,7 @@ export default function App() {
           <p className="eyebrow">{t("evalEyebrow")}</p><h1>{t("evalTitle")}</h1>
           <div className="card prose">
             <p className="warning-note"><strong>{t("evalWarning")}</strong></p>
+            <p>{t("operatingPointNote")}</p>
             {!evalReport && <LoadingState label={t("evalLoading")} />}
             {evalReport?.status === "empty" && <p className="empty-state">{t("evalEmpty")}</p>}
             {evalReport?.status === "error" && <p role="alert">{t("evalError")}</p>}

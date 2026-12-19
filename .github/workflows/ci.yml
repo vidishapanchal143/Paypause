@@ -8,7 +8,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r backend/requirements.txt
+      - run: python -m pip install --upgrade pip setuptools
+      - run: pip install -r backend/requirements.txt -r backend/requirements-dev.txt
       - run: cd backend && pytest --cov=app --cov-report=term-missing -q
       - run: cd backend && ruff check app tests
       - run: cd backend && mypy app
@@ -20,9 +21,7 @@ jobs:
       - name: Forbidden word and unverified-link audit
         run: python scripts/audit_spec.py
       - name: Dependency audit
-        run: |
-          python -m pip install pip-audit
-          pip-audit --local
+        run: pip-audit --local
 
   frontend:
     runs-on: ubuntu-latest
@@ -31,6 +30,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: python -m pip install --upgrade pip setuptools
       - run: pip install -r backend/requirements.txt
       - uses: actions/setup-node@v4
         with:

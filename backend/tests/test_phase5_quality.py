@@ -593,6 +593,27 @@ def test_regular_evaluator_refuses_to_open_blind_test_path(monkeypatch):
     assert evaluation.blind_test_report(enabled=False)["status"] == "skipped"
 
 
+def test_spec_audit_skips_blind_test_directory(tmp_path, monkeypatch):
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from scripts import audit_spec
+
+    blind_directory = tmp_path / "data" / "blind_test"
+    blind_directory.mkdir(parents=True)
+    (blind_directory / "fixture.json").write_text("synthetic test fixture", encoding="utf-8")
+    monkeypatch.setattr(audit_spec, "ROOT", tmp_path)
+
+    original_read_text = Path.read_text
+
+    def guarded_read_text(path, *args, **kwargs):
+        if path.parent.name == "blind_test":
+            raise AssertionError("spec audit opened a blind-test file")
+        return original_read_text(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", guarded_read_text)
+    audit_spec.audit()
+
+
 def test_api_outputs_and_ui_docs_do_not_contain_forbidden_verdict_terms():
     forbidden = [
         "".join(("sa", "fe")),

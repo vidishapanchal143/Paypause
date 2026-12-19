@@ -12,7 +12,7 @@ Feature-freeze follow-up. Blind-test CSVs were not opened; the evaluator's unit 
 | Production configuration | `docker compose config` parsed and showed backend CORS/rate-limit environment and frontend `VITE_API_URL`. `render.yaml: paypause-api`; `vercel.json: vite`. Backend Dockerfile test asserts non-root user and healthcheck. |
 | Axe production exclusion | `npm ls --omit=dev @axe-core/playwright axe-core` printed `` `-- (empty) ``; search output: `No axe-core references found in production dist bundle`. |
 | Lighthouse | 3 runs: performance `88, 93, 91` (median `91`); accessibility `100, 100, 100` (median `100`); best practices and SEO each `100` on all runs. Readiness passed all three; run 1 warned below the performance assertion. |
-| Backend quality | `188 passed, 37 warnings`; backend coverage `TOTAL 398 21 95%`; Ruff `All checks passed!`; mypy `Success: no issues found in 14 source files`. |
+| Backend quality | Clean-clone verify: `191 passed, 1 warning`; total coverage `95%`, `app/engine/ml.py` coverage `89%`; Ruff and mypy passed. |
 | Dependency audits | `npm audit --include=dev`: `found 0 vulnerabilities`; both `pip-audit -r backend\requirements.txt` and `pip-audit --local`: `No known vulnerabilities found`. |
 | Evaluation | Generated via `python scripts/evaluate.py --skip-blind-test`; 900 synthetic records, 80 seen-dev records, 40 template groups, 5 GroupKFold splits. The reports disclose vocabulary overlap and the hybrid false-positive trade-off. |
 

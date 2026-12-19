@@ -1,5 +1,7 @@
 FROM node:20-alpine AS build
 WORKDIR /app
+RUN apk add --no-cache py3-pip \
+    && python3 -m pip install --upgrade pip setuptools --break-system-packages
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .

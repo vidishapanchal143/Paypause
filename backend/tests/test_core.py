@@ -9,7 +9,45 @@ client = TestClient(app)
 
 
 def test_health():
-    assert client.get("/api/health").json() == {"status": "ok"}
+    assert client.get("/api/health").json() == {"status": "ok", "ml_loaded": True}
+
+
+def test_pattern_signal_loads_committed_model():
+    from app.engine.ml import _load_model, pattern_signal
+
+    _load_model.cache_clear()
+    assert _load_model() is not None
+    signal, flagged = pattern_signal(
+        "Guaranteed monthly profit. Send the payment immediately to claim returns."
+    )
+    assert signal in {
+        "ML signal: text-pattern warning added",
+        "ML signal: no secondary warning added",
+    }
+    assert flagged == (signal == "ML signal: text-pattern warning added")
+
+
+def test_missing_pattern_model_is_reported_and_health_stays_available(
+    monkeypatch, caplog
+):
+    import logging
+
+    from fastapi.testclient import TestClient
+    from app.engine import ml
+    from app.main import create_app
+
+    monkeypatch.setattr(
+        ml, "MODEL_PATH", ml.MODEL_PATH.with_name("missing-pattern-model.joblib")
+    )
+    ml._load_model.cache_clear()
+    try:
+        with caplog.at_level(logging.WARNING, logger="paypause"):
+            test_app = create_app()
+        response = TestClient(test_app).get("/api/health")
+        assert response.json() == {"status": "ok", "ml_loaded": False}
+        assert "continuing with rules only" in caplog.text
+    finally:
+        ml._load_model.cache_clear()
 
 
 def test_critical_scam():

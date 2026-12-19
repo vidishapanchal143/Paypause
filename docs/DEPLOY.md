@@ -12,7 +12,7 @@ The API and static UI are deployed separately. The frontend calls the API origin
 6. Open **Environment**. Set `PAYPAUSE_CORS_ORIGINS` to a temporary exact origin such as `https://example.vercel.app`; replace it with the real production Vercel origin in step 10. Do not use `*`.
 7. Confirm `PAYPAUSE_RATE_LIMIT` is `60/minute`, then select **Save, rebuild, and deploy**.
 8. Wait for the service status to become **Live**. Open **Settings** and copy the service URL, for example `https://paypause-api.onrender.com`.
-9. In a browser, open `<Render service URL>/api/health`. Confirm the response is `{"status":"ok"}`.
+9. In a browser, open `<Render service URL>/api/health`. Confirm the response contains `status: "ok"` and an `ml_loaded` boolean.
 
 ## 2. Deploy the frontend to Vercel
 
@@ -35,7 +35,7 @@ The API and static UI are deployed separately. The frontend calls the API origin
 
 ## 4. Production checks
 
-- Confirm Render shows a healthy service and `/api/health` returns the expected JSON.
+- Confirm Render shows a healthy service and `/api/health` returns `status: "ok"` with an `ml_loaded` boolean.
 - Confirm the browser can analyze a synthetic sample from the Vercel origin.
 - Inspect browser network requests to ensure API calls use the configured HTTPS `VITE_API_URL`.
 - Verify that logs contain no pasted message body, and that Render/Vercel analytics, tracing, and log drains do not capture request bodies.

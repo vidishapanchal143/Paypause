@@ -4,25 +4,18 @@
 
 `docs/BUILD_SPEC.md` contains the full sections 0–15 specification. It was restored verbatim from the supplied attachment and section 6.6 was subsequently amended to remove UNKNOWN-only overall-level escalation.
 
-## Clean-clone check is blocked
+## Clean-clone verification and container status
 
-The configured origin is a placeholder. The requested clone command returned:
+The committed local `main` snapshot was cloned with `git clone` into `C:\Users\VIDISHA\Desktop\PayPause_clean2`. `scripts/verify.ps1` completed with exit code 0 and all 15 gates passed. The temporary clone was deleted after the run. The generated evaluation report stayed in that temporary clone; the repository's `reports/eval.json` was not changed.
 
-```text
-Clone source: https://github.com/APNA_USERNAME/paypause.git
-Cloning into 'C:\Users\VIDISHA\AppData\Local\Temp\paypause-clean-verification-aa72865'...
-remote: Repository not found.
-fatal: repository 'https://github.com/APNA_USERNAME/paypause.git/' not found
-```
-
-The Compose check therefore could not be run from a clean clone. The requested command was attempted in the current workspace, but the Docker Desktop Linux daemon is unavailable:
+The backend Dockerfile copies `ml/pattern_model.joblib` and `ml/hybrid_threshold.json` from the repository-root build context. Compose and Render use that context. A local image build could not be run because the Docker daemon is unavailable:
 
 ```text
-docker compose up --build
-failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+docker version --format '{{.Server.Version}}'
+failed to connect to the docker API at npipe:////./pipe/docker_engine; check if the path is correct and if the daemon is running: open //./pipe/docker_engine: The system cannot find the file specified.
 ```
 
-No Docker-served browser, `/api/health`, or `/api/analyze` result is claimed. The Playwright API scenario ran against the local FastAPI server separately; see [AUDIT.md](./AUDIT.md).
+No Docker-served browser, `/api/health`, or `/api/analyze` result is claimed. The Playwright API scenario ran against the local FastAPI server separately; see [AUDIT.md](./AUDIT.md). The GitHub CLI is not installed, so `gh run list --limit 5` was skipped.
 
 ## Remaining local and human checks
 
@@ -39,23 +32,24 @@ These are local workspace results, not a GitHub Actions result. No blind-test CS
 
 ```text
 backend\.venv\Scripts\python.exe -m pytest --cov=app --cov-report=term-missing -q
-188 passed, 37 warnings in 36.19s
-TOTAL                       398     21   95%
+191 passed, 1 warning in 30.58s
+app\engine\ml.py          36      4   89%
+TOTAL                       402     20   95%
 ```
 
 ```text
 npm run test:coverage
 Test Files  2 passed (2)
 Tests       20 passed (20)
-Statements   : 80.8% ( 202/250 )
+Statements   : 80.87% ( 203/251 )
 Branches     : 65.39% ( 172/263 )
-Functions    : 78.26% ( 90/115 )
-Lines        : 82.47% ( 160/194 )
+Functions    : 78.44% ( 91/116 )
+Lines        : 82.56% ( 161/195 )
 ```
 
 ```text
 npm run test:e2e -- --workers=1
-7 passed (2.0m)
+8 passed (1.5m)
 ```
 
 The Playwright screenshot test saved 14 synthetic-input PNGs in `docs/screenshots/`: each requested desktop image is 1920x1080 and each mobile image is 390x844.

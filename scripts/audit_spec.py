@@ -9,6 +9,9 @@ FORBIDDEN = re.compile(r"\b(?:safe|genuine|legit|trusted|verified)\b", re.I)
 def audit() -> None:
     failures = []
     for path in ROOT.rglob("*"):
+        relative_parts = path.relative_to(ROOT).parts
+        if relative_parts[:2] == ("data", "blind_test"):
+            continue
         if not path.is_file() or any(part in {".git", ".venv", "node_modules", "dist", ".mypy_cache", ".pytest_cache", ".lighthouseci", "lhci_reports", "test-results", "coverage"} for part in path.parts):
             continue
         if path.name in {"package.json", "package-lock.json"}:

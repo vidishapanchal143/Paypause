@@ -8,6 +8,7 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
+from .engine import ml
 from .schemas import AnalyzeRequest
 from .engine.rules import TITLES, analyze
 
@@ -18,6 +19,11 @@ REPORTS_DIR = Path(__file__).resolve().parents[2] / "reports"
 
 
 def create_app(rate_limit: str | None = None) -> FastAPI:
+    ml_loaded = ml._load_model() is not None
+    if not ml_loaded:
+        logger.warning(
+            "Pattern model not found at %s; continuing with rules only.", ml.MODEL_PATH
+        )
     origins = [
         origin.strip()
         for origin in os.getenv(
@@ -56,7 +62,7 @@ def create_app(rate_limit: str | None = None) -> FastAPI:
 
     @application.get("/api/health")
     async def health():
-        return {"status": "ok"}
+        return {"status": "ok", "ml_loaded": ml_loaded}
 
     @application.get("/api/rules")
     async def rules():
