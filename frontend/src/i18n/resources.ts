@@ -29,7 +29,7 @@ export const translations: Record<Language, Record<string, string>> = {
     evalWarning: "Synthetic / self-written / seen dev set, not real-world",
     evalDataLabel: "These results are from synthetic / self-written / seen dev data, not real-world performance.",
     operatingPointNote: "In the reported sets, recall is lower when only HIGH-RISK counts as positive than when VERIFICATION REQUIRED is also counted. Values shown here come from reports/eval.json; these data do not measure real-world accuracy.",
-    evalLoading: "Loading evaluation report...", loadingPage: "Loading page...", evalEmpty: "No evaluation report is available yet. Run the evaluation script to create one.",
+    evalLoading: "Loading evaluation report...", evalEmpty: "No evaluation report is available yet. Run the evaluation script to create one.",
     evalError: "Evaluation report could not be loaded.",     datasetSize: "Dataset sizes",
     operatingPointHigh: "Positive: HIGH-RISK only",
     operatingPointReview: "Positive: HIGH-RISK or VERIFICATION REQUIRED",
@@ -92,6 +92,7 @@ export const translations: Record<Language, Record<string, string>> = {
     sample3: "Benign SIP explanation", sample4: "Hard negative: risk disclosure", sample5: "Hinglish payment request",
     sample6: "Remote-access request", sample7: "Benign Hindi bank notice",
     entityCheck: "Confirm the details independently using an official source.",
+    reduceEffects: "Reduce effects", restoreEffects: "Restore effects",
   },
   hi: {
     navCheck: "जाँचें", navHow: "यह कैसे काम करता है", navEval: "मूल्यांकन", navLimits: "सीमाएँ और गोपनीयता", navLost: "पैसे खो गए हों तो", primaryNavigation: "मुख्य नेविगेशन",
@@ -121,7 +122,7 @@ export const translations: Record<Language, Record<string, string>> = {
     evalWarning: "सिंथेटिक / स्वयं-लिखित / देखा गया विकास सेट, वास्तविक दुनिया का प्रदर्शन नहीं",
     evalDataLabel: "ये परिणाम सिंथेटिक / स्वयं-लिखित / देखे गए विकास डेटा से हैं, वास्तविक दुनिया के प्रदर्शन से नहीं।",
     operatingPointNote: "रिपोर्ट किए गए सेटों में, केवल HIGH-RISK को positive गिनने पर recall कम है; VERIFICATION REQUIRED को भी positive गिनने पर recall अधिक है। यहाँ के मान reports/eval.json से आते हैं; ये आँकड़े वास्तविक दुनिया की सटीकता नहीं मापते।",
-    evalLoading: "मूल्यांकन रिपोर्ट लोड हो रही है...", loadingPage: "पृष्ठ लोड हो रहा है...", evalEmpty: "अभी मूल्यांकन रिपोर्ट उपलब्ध नहीं है। इसे बनाने के लिए मूल्यांकन स्क्रिप्ट चलाएँ।",
+    evalLoading: "मूल्यांकन रिपोर्ट लोड हो रही है...", evalEmpty: "अभी मूल्यांकन रिपोर्ट उपलब्ध नहीं है। इसे बनाने के लिए मूल्यांकन स्क्रिप्ट चलाएँ।",
     evalError: "मूल्यांकन रिपोर्ट लोड नहीं हो सकी।",     datasetSize: "डेटासेट का आकार", operatingPointHigh: "सकारात्मक: केवल HIGH-RISK",
     operatingPointReview: "सकारात्मक: HIGH-RISK या VERIFICATION REQUIRED", positiveDefinition: "सकारात्मक की परिभाषा",
     falsePositiveExamples: "गलत चिह्नित सामान्य संदेश", blindStatus: "स्वतंत्र ब्लाइंड टेस्ट",
@@ -176,5 +177,6 @@ export const translations: Record<Language, Record<string, string>> = {
     sample3: "सामान्य SIP जानकारी", sample4: "कठिन उदाहरण: जोखिम की जानकारी", sample5: "हिंग्लिश भुगतान अनुरोध",
     sample6: "रिमोट एक्सेस का अनुरोध", sample7: "सामान्य हिंदी बैंक सूचना",
     entityCheck: "आधिकारिक स्रोत से स्वतंत्र रूप से विवरण की पुष्टि करें।",
+    reduceEffects: "प्रभाव कम करें", restoreEffects: "प्रभाव फिर से चालू करें",
   },
 };

@@ -1,6 +1,7 @@
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { analysisFixture, isHighRiskSample } from "./analysis.fixture";
 
 const outputDirectory = resolve(process.cwd(), "..", "docs", "screenshots");
 const viewports = [
@@ -16,7 +17,15 @@ async function openNavigation(page: Page, name: string, mobile: boolean) {
 }
 
 test("captures synthetic page screenshots for desktop and mobile", async ({ page }) => {
+  test.setTimeout(300_000);
   mkdirSync(outputDirectory, { recursive: true });
+  await page.route("**/api/analyze", async (route) => {
+    const request = route.request().postDataJSON() as { message?: string };
+    await route.fulfill({ json: analysisFixture(isHighRiskSample(request.message ?? "")) });
+  });
+  await page.route("**/api/eval-report", async (route) => {
+    await route.fulfill({ json: { status: "empty" } });
+  });
 
   for (const viewport of viewports) {
     const mobile = viewport.width < 900;

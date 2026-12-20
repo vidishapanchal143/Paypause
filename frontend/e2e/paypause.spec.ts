@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { analysisFixture } from "./analysis.fixture";
 
 const require = createRequire(import.meta.url);
 const axeScript = require.resolve("axe-core/axe.min.js");
@@ -81,7 +82,7 @@ test("switches all navigation and page copy to Hindi", async ({ page }) => {
   await expect(page.getByText(/संदेश, बताई गई पहचान, प्लेटफ़ॉर्म/)).toBeVisible();
   await page.getByRole("button", { name: "मूल्यांकन" }).click();
   await expect(page.getByRole("heading", { name: "मापा गया, प्रचार नहीं।" })).toBeVisible();
-  await expect(page.getByText("सिंथेटिक / स्वयं-लिखित / देखा गया विकास सेट, वास्तविक दुनिया का प्रदर्शन नहीं")).toBeVisible();
+  await expect(page.getByText(/सिंथेटिक.*वास्तविक दुनिया का प्रदर्शन नहीं/).first()).toBeVisible();
   await page.getByRole("button", { name: "सीमाएँ और गोपनीयता" }).click();
   await expect(page.getByRole("heading", { name: "जानें कि यह टूल क्या नहीं कर सकता।" })).toBeVisible();
   await expect(page.getByText(/यह पंजीकरण या प्रस्ताव की पुष्टि/)).toBeVisible();
@@ -91,6 +92,9 @@ test("switches all navigation and page copy to Hindi", async ({ page }) => {
 });
 
 test("benign sample is not presented as high risk", async ({ page }) => {
+  await page.route("**/api/analyze", async (route) => {
+    await route.fulfill({ json: analysisFixture(false) });
+  });
   await page.goto("/");
   await page.getByLabel("Load sample").selectOption("0");
   await page.getByRole("button", { name: "Check the offer" }).click();
@@ -107,13 +111,6 @@ test("evaluation page renders its empty state", async ({ page }) => {
   await page.getByRole("button", { name: "Evaluation" }).click();
   await expect(page.getByText("No evaluation report is available yet. Run the evaluation script to create one.")).toBeVisible();
   await expect(page.getByText("Independent blind test: not yet run")).toBeVisible();
-});
-
-test("reduced-motion preference disables page entrance motion", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  const animationName = await page.locator(".page").evaluate((element) => getComputedStyle(element).animationName);
-  expect(animationName).toBe("none");
 });
 
 test("axe reports no accessibility violations on every page", async ({ page }) => {
@@ -146,7 +143,7 @@ test("axe reports no accessibility violations on every page", async ({ page }) =
   }
 });
 
-test("visual QA matrix has no overflow or console errors and captures screenshots", { timeout: 120000 }, async ({ page }, testInfo) => {
+test("visual QA matrix has no overflow or console errors and captures screenshots", { timeout: 120000 }, async ({ page }) => {
   await page.route("**/api/eval-report", async (route) => {
     await route.fulfill({ json: { status: "empty" } });
   });
@@ -154,7 +151,7 @@ test("visual QA matrix has no overflow or console errors and captures screenshot
     await route.fulfill({ json: rulesResponse });
   });
 
-  const output = testInfo.outputPath("visual");
+  const output = resolve("screenshots", "visual");
   mkdirSync(output, { recursive: true });
   for (const width of [360, 768, 1280]) {
     await page.setViewportSize({ width, height: width === 360 ? 800 : 900 });

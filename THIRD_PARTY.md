@@ -18,3 +18,5 @@ The application runtime dependency licenses are intended to use MIT, Apache-2.0,
 - Recharts: MIT, https://recharts.org/
 - Lucide: ISC, https://lucide.dev/
 - Inter and Montserrat through @fontsource: SIL Open Font License
+- Three.js 0.187.0: MIT, https://www.npmjs.com/package/three
+- React Three Fiber 8.18.0: MIT, https://www.npmjs.com/package/@react-three/fiber

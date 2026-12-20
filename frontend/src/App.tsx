@@ -6,6 +6,7 @@ import { Button } from "./components/ui/button";
 import { Card } from "./components/ui/card";
 import { Switch } from "./components/ui/switch";
 import { CheckPage } from "./pages/CheckPage";
+import { SceneHost } from "./components/SceneHost";
 import "./i18n";
 import type { Language } from "./i18n/resources";
 
@@ -173,18 +174,9 @@ function displayOfficialTitle(title: string, language: Language, t: (key: string
   return t(keys[title] ?? "") || title;
 }
 
-function LoadingState({ label }: { label: string }) {
-  return (
-    <div className="card skeleton-state page-loading-state" role="status" aria-label={label}>
-      <span className="loading-label">{label}</span>
-      <span className="skeleton-line" aria-hidden="true" />
-      <span className="skeleton-line short" aria-hidden="true" />
-    </div>
-  );
-}
-
 export default function App() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [reduceEffects, setReduceEffects] = useState(() => window.localStorage.getItem("paypause-reduce-effects") === "true");
   const [menuOpen, setMenuOpen] = useState(false);
   const { t: translate, i18n: locale } = useTranslation();
   const language: Language = locale.resolvedLanguage?.startsWith("hi") ? "hi" : "en";
@@ -209,6 +201,10 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
+
+  useEffect(() => {
+    window.localStorage.setItem("paypause-reduce-effects", String(reduceEffects));
+  }, [reduceEffects]);
 
   useEffect(() => {
     if (page !== "eval") return;
@@ -327,7 +323,7 @@ export default function App() {
       </header>
 
       <main>
-        {page === "how" && <Suspense fallback={<LoadingState label={t("loadingPage")} />}><HowItWorksPage><section className="hero">
+        {page === "how" && <Suspense fallback={null}><HowItWorksPage><section className="hero">
           <p className="eyebrow">{t("howEyebrow")}</p><h1>{t("howTitle")}</h1>
           <Card className="prose"><p>{t("howIntro")}</p>
             <ol className="steps">
@@ -338,7 +334,7 @@ export default function App() {
             </ol>
           </Card>
           <div className="card rule-card"><h2>{t("ruleCatalogue")}</h2>
-            {rules === null && <LoadingState label={t("loadingPage")} />}
+            {rules === null && <p>{t("evalLoading")}</p>}
             {rules?.length === 0 && <p role="alert">{t("rulesUnavailable")}</p>}
             {rules && rules.length > 0 && <>
               <div className="rule-filters">
@@ -356,13 +352,13 @@ export default function App() {
           </div>
         </section></HowItWorksPage></Suspense>}
 
-        {page === "eval" && <Suspense fallback={<LoadingState label={t("evalLoading")} />}><EvaluationPage><section className="hero">
+        {page === "eval" && <Suspense fallback={null}><EvaluationPage><section className="hero">
           <p className="eyebrow">{t("evalEyebrow")}</p><h1>{t("evalTitle")}</h1>
           <div className="card prose">
             <p className="warning-note"><strong>{t("evalWarning")}</strong></p>
             <p>{t("operatingPointNote")}</p>
-            {!evalReport && <LoadingState label={t("evalLoading")} />}
-            {evalReport?.status === "empty" && <p className="empty-state">{t("evalEmpty")}</p>}
+            {!evalReport && <p>{t("evalLoading")}</p>}
+            {evalReport?.status === "empty" && <p>{t("evalEmpty")}</p>}
             {evalReport?.status === "error" && <p role="alert">{t("evalError")}</p>}
             {evalReport && evalReport.status !== "error" && <section className="blind-report" aria-labelledby="blind-report-heading">
               <h2 id="blind-report-heading">{t("blindStatus")}</h2>
@@ -401,7 +397,7 @@ export default function App() {
                     return <section key={dataset} className="dataset-metrics">
                       <h3>{localizedDataset(dataset, language)}</h3>
                       <p>{t("evalDataLabel")}</p>
-                      <Suspense fallback={<div className="metric-chart metric-chart-loading" aria-hidden="true"><span className="skeleton-line" /><span className="skeleton-line short" /></div>}>
+                      <Suspense fallback={null}>
                         <MetricChart
                           systems={systems}
                           labels={{ rules: t("rulesOnly"), ml: t("mlOnly"), hybrid: t("hybrid") }}
@@ -440,7 +436,7 @@ export default function App() {
           </div>
         </section></EvaluationPage></Suspense>}
 
-        {page === "limits" && <Suspense fallback={<LoadingState label={t("loadingPage")} />}><LimitsAndPrivacyPage><section className="hero">
+        {page === "limits" && <Suspense fallback={null}><LimitsAndPrivacyPage><section className="hero">
           <p className="eyebrow">{t("limitsEyebrow")}</p><h1>{t("limitsTitle")}</h1>
           <Card className="prose">
             <h2>{t("limitsEyebrow")}</h2><p>{t("limitRole")}</p><p>{t("limitScores")}</p><p>{t("limitModel")}</p>
@@ -448,7 +444,7 @@ export default function App() {
           </Card>
         </section></LimitsAndPrivacyPage></Suspense>}
 
-        {page === "lost" && <Suspense fallback={<LoadingState label={t("loadingPage")} />}><LostMoneyPage><section className="hero">
+        {page === "lost" && <Suspense fallback={null}><LostMoneyPage><section className="hero">
           <p className="eyebrow">{t("lostEyebrow")}</p><h1>{t("lostTitle")}</h1>
           <div className="card prose"><p>{t("lostIntro")}</p>
             <ol className="steps"><li>{t("lostStep1")}</li><li>{t("lostStep2")}</li><li>{t("lostStep3")}</li><li>{t("lostStep4")}</li></ol>
@@ -464,6 +460,17 @@ export default function App() {
               <span>{language === "hi" ? "कोई संदेश संग्रहीत नहीं" : "No messages stored"}</span>
               <span>{language === "hi" ? "कोई सुरक्षा निर्णय नहीं" : "No verdicts"}</span>
               <span>{language === "hi" ? "हर संकेत समझाया गया" : "Explains every flag"}</span>
+            </div>
+            <button
+              type="button"
+              className="effects-toggle"
+              aria-pressed={reduceEffects}
+              onClick={() => setReduceEffects((current) => !current)}
+            >
+              {t(reduceEffects ? "restoreEffects" : "reduceEffects")}
+            </button>
+            <div className="hero-scene-frame">
+              <SceneHost mode="hero" labels={chainLabels} reduceEffects={reduceEffects} />
             </div>
           </section>
           <section className="layout">
@@ -500,7 +507,7 @@ export default function App() {
             </form>
             <aside className="card live-preview" aria-label={language === "hi" ? "संदेश पूर्वावलोकन" : "Message preview"}>
               <h2>{language === "hi" ? "पूर्वावलोकन" : "Live preview"}</h2>
-              {message.trim() ? <p className="message-preview-text">{message}</p> : <p className="muted empty-state">{language === "hi" ? "जाँच शुरू करने के लिए संदेश पेस्ट करें या उदाहरण चुनें।" : "Paste a message or choose a sample to begin."}</p>}
+              {message.trim() ? <p className="message-preview-text">{message}</p> : <p className="muted">{language === "hi" ? "जाँच शुरू करने के लिए संदेश पेस्ट करें या उदाहरण चुनें।" : "Paste a message or choose a sample to begin."}</p>}
               <small>{message.length}/5000</small>
             </aside>
             {loading && <div className="card skeleton-state" role="status" aria-label={t("checking")}><span className="pause"><Pause size={18} /></span><div className="skeleton-line" /><div className="skeleton-line short" /></div>}
@@ -518,11 +525,19 @@ export default function App() {
               <p className="muted">{t("resultLanguage")}: {result.language}</p>
               <MessageViewer message={message} findings={result.findings} language={language} t={t} />
               <h2>{t("chain")}</h2>
-              <Suspense fallback={<div className="chain chain-loading" aria-hidden="true"><span className="skeleton-line" /><span className="skeleton-line" /><span className="skeleton-line" /><span className="skeleton-line" /></div>}>
-                <ChainView chain={result.chain} labels={chainLabels} findings={result.findings} language={language} t={t} />
-              </Suspense>
+              <div className="chain-scene-frame">
+                <SceneHost
+                  mode="result"
+                  statuses={(["message", "identity", "platform", "payment"] as const).map((key) => result.chain[key]?.status ?? "UNKNOWN")}
+                  reduceEffects={reduceEffects}
+                  verdict={result.overall_level}
+                />
+                <Suspense fallback={null}>
+                  <ChainView chain={result.chain} labels={chainLabels} findings={result.findings} language={language} t={t} />
+                </Suspense>
+              </div>
               <h2>{t("findings")}</h2>
-              {result.findings.length === 0 && <p className="muted empty-state">{t("noFindings")}</p>}
+              {result.findings.length === 0 && <p className="muted">{t("noFindings")}</p>}
               {uncheckedFindings.map((finding) => (
                 <article className="finding" key={finding.id}>
                   <div>
